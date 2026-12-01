@@ -88,7 +88,8 @@ To accept connections from other machines, set `HOST=0.0.0.0` and put TLS in fro
 
 ## Architecture
 
-- **TypeScript** wrapper, runtime is Node.js ≥ 18.
+- **TypeScript** wrapper, runtime is Node.js ≥ 20.
+- **Protocol** — built on the MCP TypeScript SDK 2.x. Both transports serve MCP `2026-07-28` (stateless, `server/discover`) and the 2025-era protocol (`initialize` handshake) on the same endpoint; the client's first message decides which.
 - **Subprocess wrapping** — the wrapper code is CC0; SageMath remains GPL-3.0 and runs as a separate process, which is the canonical safe interaction model per the [GNU GPL FAQ on aggregation](https://www.gnu.org/licenses/gpl-faq.en.html). Embedding via FFI would propagate copyleft; subprocess execution does not.
 - **Dual transport** — stdio (Claude Desktop, Claude Code, local MCP clients) and Streamable HTTP (loopback by default, `API_KEY` required).
 - **i18n** — English, Spanish, French via [`src/i18n.ts`](src/i18n.ts) and [`locales/`](locales).
@@ -126,4 +127,4 @@ This wrapper is released under [CC0-1.0](LICENSE) (public domain). SageMath itse
 
 ## Status
 
-`v1.1.3`. Version 1.1.0 was a security release: versions up to 1.0.1 are vulnerable; see [`CHANGELOG.md`](CHANGELOG.md). The wrapper layer is stable; the SageMath surface is feature-rich and stable upstream. File issues at https://github.com/justice8096/sagemath-mcp-server/issues.
+`v1.2.0`. Version 1.1.0 was a security release: versions up to 1.0.1 are vulnerable; see [`CHANGELOG.md`](CHANGELOG.md). The wrapper layer is stable; the SageMath surface is feature-rich and stable upstream. File issues at https://github.com/justice8096/sagemath-mcp-server/issues.

@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.2.0 - 2026-12-01
+
+Protocol release. The server now speaks MCP `2026-07-28` as well as the 2025-era protocol. The ten tools and what they compute are unchanged.
+
+### Changed (may need action)
+
+- **Node.js 20 or later is required** (was 18). The MCP SDK 2.x does not run on Node 18.
+- Moved from `@modelcontextprotocol/sdk` 1.x to the SDK 2.x packages (`@modelcontextprotocol/server`, `@modelcontextprotocol/node`). The 1.x line stops at protocol `2025-11-25`.
+
+### Added
+
+- **MCP 2026-07-28 on both transports.** The server answers `server/discover`, accepts requests that carry their protocol version in `_meta` with no `initialize` handshake, and returns `resultType`, `ttlMs`, `cacheScope` and its identity on results.
+- **Older clients keep working on the same endpoint.** A client that opens with `initialize` is served the 2025-era protocol, on stdio and on `POST /mcp`. Over HTTP those clients still get a plain JSON body.
+- `tests/protocol-eras.test.ts`: the SDK's own client against both eras, over HTTP and stdio, plus checks that the API key is required in both.
+
+### Changed (visible to clients)
+
+- Tool input schemas in `tools/list` declare JSON Schema 2020-12 (was draft-07) and no longer carry `execution.taskSupport`.
+- Calling a tool that does not exist returns a JSON-RPC error (`-32602`) where 1.1.x returned a tool result with `isError`.
+- Validation error text is laid out as `field: message` (was `message at field`) and no longer starts with `MCP error -32602:`.
+- `GET /mcp` and `DELETE /mcp` answer `405` (was `404`). The server is stateless and has never had sessions to open or close.
+
+### Removed
+
+- The Web Crypto shim for Node 18.
+
 ## 1.1.3 - 2026-12-01
 
 Dependency security release. Tool behaviour is unchanged; two visible details differ (see Changed).

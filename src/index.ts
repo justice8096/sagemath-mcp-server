@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { serveStdio } from "@modelcontextprotocol/server/stdio";
 import { initI18n, t } from "./i18n.js";
 import { initSageExecutor } from "./services/sage-executor.js";
 import { createServer } from "./server.js";
@@ -11,9 +11,12 @@ const locale = process.env.SAGE_LOCALE || "en";
 
 async function runStdioTransport(): Promise<void> {
   console.error("[SageMath MCP] Starting in stdio mode...");
-  const server = createServer();
-  const transport = new StdioServerTransport();
-  await server.connect(transport);
+  // serveStdio answers both protocol eras on one connection: a client that
+  // opens with server/discover gets MCP 2026-07-28, and a client that opens
+  // with initialize gets the 2025-era protocol it asked for.
+  serveStdio(() => createServer(), {
+    onerror: (error) => console.error("[SageMath MCP] stdio error:", error.message),
+  });
   console.error("[SageMath MCP] Stdio transport connected");
 }
 

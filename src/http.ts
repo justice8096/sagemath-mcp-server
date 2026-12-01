@@ -1,7 +1,12 @@
-import { createHash, timingSafeEqual, webcrypto } from "crypto";
+import { createHash, timingSafeEqual } from "crypto";
 import type { Server } from "http";
 import express, { type Express, type Request } from "express";
-import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+import { createMcpHandler, isLegacyRequest } from "@modelcontextprotocol/server";
+import {
+  NodeStreamableHTTPServerTransport,
+  toNodeHandler,
+  toWebRequest,
+} from "@modelcontextprotocol/node";
 import {
   DEFAULT_HTTP_HOST,
   DEFAULT_HTTP_PORT,
@@ -19,12 +24,6 @@ import { getSageStatus } from "./services/sage-executor.js";
  * (GHSA-rg88-jr3x-6547) and listens on the loopback interface unless the
  * operator sets HOST explicitly.
  */
-
-// Node 18 has no global Web Crypto object, which the MCP SDK's HTTP transport
-// expects. Node 20 and later already provide it.
-if (!(globalThis as any).crypto) {
-  (globalThis as any).crypto = webcrypto;
-}
 
 export interface HttpConfig {
   host: string;
@@ -114,11 +113,30 @@ export function createHttpApp(config: HttpConfig, locale = "en"): Express {
     res.json({ status: "ok", sage: getSageStatus(), locale });
   });
 
-  // MCP endpoint - stateless: new transport + server per request
-  app.post("/mcp", async (req, res) => {
+  // MCP endpoint - stateless: a fresh server per request, for both protocol
+  // eras on the same URL.
+  //  - MCP 2026-07-28 requests (per-request envelope, server/discover) go to
+  //    the SDK's handler.
+  //  - 2025-era requests keep the transport this server has always used, so
+  //    older clients still get a plain JSON body. The SDK's own legacy
+  //    fallback would answer them as an event stream instead.
+  const modern = createMcpHandler(() => createServer(), {
+    legacy: "reject",
+    responseMode: "json",
+    onerror: (error) => console.error("[SageMath MCP] HTTP request failed:", error.message),
+  });
+  const handleModern = toNodeHandler(modern);
+
+  app.all("/mcp", async (req, res) => {
     try {
+      const legacy =
+        req.method === "POST" && (await isLegacyRequest(await toWebRequest(req, req.body), req.body));
+      if (!legacy) {
+        await handleModern(req, res, req.body);
+        return;
+      }
       const server = createServer();
-      const transport = new StreamableHTTPServerTransport({
+      const transport = new NodeStreamableHTTPServerTransport({
         sessionIdGenerator: undefined,
         enableJsonResponse: true,
       });
