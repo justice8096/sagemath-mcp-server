@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:4daf6e7f-d184-4eec-adfb-7d4dccb98aca",
+  "serialNumber": "urn:uuid:6cd4830e-664b-44ca-8b4e-573059d94a54",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-01T10:47:14.899Z",
+    "timestamp": "2026-12-01T11:04:41.360Z",
     "lifecycles": [
       {
         "phase": "build"
@@ -19,14 +19,14 @@
       }
     ],
     "component": {
-      "bom-ref": "@justice8096/sagemath-mcp-server@1.1.2",
+      "bom-ref": "@justice8096/sagemath-mcp-server@1.1.3",
       "type": "application",
       "name": "sagemath-mcp-server",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "scope": "required",
       "author": "Justice E. Chase",
       "description": "MCP server providing symbolic mathematics via SageMath computer algebra system",
-      "purl": "pkg:npm/%40justice8096/sagemath-mcp-server@1.1.2",
+      "purl": "pkg:npm/%40justice8096/sagemath-mcp-server@1.1.3",
       "properties": [
         {
           "name": "cdx:npm:package:path",
@@ -5671,7 +5671,7 @@
   ],
   "dependencies": [
     {
-      "ref": "@justice8096/sagemath-mcp-server@1.1.2",
+      "ref": "@justice8096/sagemath-mcp-server@1.1.3",
       "dependsOn": [
         "@modelcontextprotocol/sdk@1.32.2",
         "express@4.22.3"
