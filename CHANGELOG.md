@@ -16,7 +16,7 @@ Dependency security release. Tool behaviour is unchanged; two visible details di
 
 ### Fixed
 
-- `sbom.cdx.json` in 1.1.2 left out three production packages (`zod`, `zod-to-json-schema`, `safer-buffer`): `npm sbom --omit dev` drops packages that a development dependency also uses. The file is now generated from a production-only install and matches `npm ls --omit=dev`.
+- `sbom.cdx.json` in 1.1.2 left out three production packages (`zod`, `zod-to-json-schema`, `safer-buffer`): `npm sbom --omit dev` drops packages that a development dependency also uses. The file is now the full `npm sbom` output filtered to the packages `npm ls --omit=dev --all` lists (124 install paths).
 
 ## 1.1.2 - 2026-12-01
 
