@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.2 - 2026-12-01
+
+Dependency security release. No change to how the server behaves.
+
+### Security
+
+- `npm audit fix` applied. Cleared from the shipped dependencies: `cross-spawn` (GHSA-ghv9-86vm-4v8m, command injection on Windows when spawning batch files, pulled in by the MCP SDK), `qs` (GHSA-4mjr-xmp4-gh2g, GHSA-6pq8-jhm2-2vcw, denial of service) and `express` (through `qs`).
+- Minimum versions raised so a fresh install cannot resolve to the affected releases: `express` ^4.22.3 and `@modelcontextprotocol/sdk` ^1.32.2.
+- **Still open:** `zod` 3.x (GHSA-mrhx-c7xc-m3w5, memory exhaustion when validating oversized constrained collections). The fix is only in zod 4.6.6, a major upgrade that is not part of this release. The HTTP transport already limits request bodies to 1 MB.
+- Development-only advisories remain through `@anthropic-ai/mcpb` (`tmp`, `@inquirer/*`). They are not installed with the published package.
+
+### Changed
+
+- `sbom.cdx.json` regenerated with `npm sbom` (CycloneDX, production dependencies with transitive packages). The committed file was hand-written for 1.0.0 and listed three packages.
+
 ## 1.1.1 - 2026-11-20
 
 Maintenance release. No change to how the server behaves.
