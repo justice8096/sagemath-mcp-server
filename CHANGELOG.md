@@ -8,6 +8,7 @@ Protocol release. The server now speaks MCP `2026-07-28` as well as the 2025-era
 
 - **Node.js 20 or later is required** (was 18). The MCP SDK 2.x does not run on Node 18.
 - Moved from `@modelcontextprotocol/sdk` 1.x to the SDK 2.x packages (`@modelcontextprotocol/server`, `@modelcontextprotocol/node`). The 1.x line stops at protocol `2025-11-25`.
+- `express` 4 to 5.3.0 for the HTTP transport. Routes, the API key check, the 1 MB body limit (413) and malformed-JSON handling (400) behave as before.
 
 ### Added
 
