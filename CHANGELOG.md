@@ -4,9 +4,17 @@
 
 ### Added
 
-- **Claude plugin** in `plugin/` (`sage-math-tools`): starts this server with a pinned `npx` command and adds a `symbolic-math` skill that tells Claude when to use the tools and how to write their inputs. This is the route for listing a local MCP server in the Claude directory, which no longer accepts desktop extensions. The plugin is not part of the npm package.
-- `.claude-plugin/marketplace.json`, so Claude Code can install the plugin from this repository.
-- `tests/plugin.test.ts`: the plugin version, the marketplace entry and the npx pin must match `package.json`.
+- **Two Claude plugins.** The Claude directory accepts a server that runs on the user's computer only from Verified organizations, so the listing and the server are split:
+  - `plugin/` (`sage-math-tools`) is the directory listing: the `symbolic-math` skill and a README with the one-time server setup. Nothing in it runs.
+  - `plugin-local/` (`sage-math-tools-local`) is the full plugin: the same skill plus a pinned `npx` command that starts this server. Install it from this repository's marketplace.
+- `.claude-plugin/marketplace.json`, offering `sage-math-tools-local`.
+- `tests/plugin.test.ts`: versions and every pinned command must match `package.json`, the skill must be identical in both plugins, and `plugin/` may hold only its five expected files.
+
+Neither plugin is part of the npm package.
+
+### Fixed
+
+- Both plugin manifests now set `icon` to `./.claude-plugin/icon.png`. The directory reads the listing icon from that field, not from the file name, so the bundled image was being ignored.
 
 ### Changed
 

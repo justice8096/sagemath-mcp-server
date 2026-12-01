@@ -5,9 +5,11 @@ import * as path from "node:path";
 import { fileURLToPath } from "node:url";
 
 /*
- * The Claude plugin in plugin/ starts this server through a pinned npx
- * command. These checks keep the plugin, the marketplace entry and the pin in
- * step with the package version, and guard the rules the plugin directory
+ * Two Claude plugins live in this repository:
+ *  - plugin/        the directory listing: one skill, nothing that runs
+ *  - plugin-local/  the full plugin: the same skill plus a pinned npx server
+ * These checks keep both, the marketplace entry and every pinned command in
+ * step with the package version, and guard the rules the Claude directory
  * blocks a submission on.
  */
 
@@ -15,38 +17,126 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (file: string) => fs.readFileSync(path.join(root, file), "utf8");
 const json = (file: string) => JSON.parse(read(file));
 
-describe("Claude plugin", () => {
-  const pkg = json("package.json");
+const pkg = json("package.json");
+const pin = `${pkg.name}@${pkg.version}`;
+
+function filesIn(dir: string): string[] {
+  const out: string[] = [];
+  const walk = (d: string) => {
+    for (const entry of fs.readdirSync(d, { withFileTypes: true })) {
+      const full = path.join(d, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else out.push(path.relative(path.join(root, dir), full).split(path.sep).join("/"));
+    }
+  };
+  walk(path.join(root, dir));
+  return out.sort();
+}
+
+function wordCount(file: string): number {
+  return read(file).replace(/```[\s\S]*?```/g, "").split(/\s+/).filter(Boolean).length;
+}
+
+describe("directory plugin (plugin/): skills only", () => {
   const plugin = json("plugin/.claude-plugin/plugin.json");
-  const mcp = json("plugin/.mcp.json");
+
+  it("carries the package version, a valid name and a license", () => {
+    assert.equal(plugin.version, pkg.version);
+    assert.equal(plugin.name, "sage-math-tools");
+    assert.match(plugin.name, /^[a-z0-9][a-z0-9-]{0,62}[a-z0-9]$/);
+    assert.equal(plugin.license, "CC0-1.0");
+    assert.ok(wordCount("plugin/README.md") >= 40);
+  });
+
+  it("contains nothing that runs on the user's computer", () => {
+    // The directory accepts local MCP servers, hooks and scripts only from
+    // Verified organizations. This folder is exactly these files.
+    assert.deepEqual(filesIn("plugin"), [
+      ".claude-plugin/icon.png",
+      ".claude-plugin/plugin.json",
+      "LICENSE",
+      "README.md",
+      "skills/symbolic-math/SKILL.md",
+    ]);
+    for (const key of ["mcpServers", "hooks", "lspServers", "commands", "agents"]) {
+      assert.equal(plugin[key], undefined, `plugin.json must not declare ${key}`);
+    }
+  });
+
+  it("tells the user how to add the server, pinned to this version", () => {
+    const readme = read("plugin/README.md");
+    assert.ok(readme.includes(`claude mcp add --scope user sagemath -- npx -y ${pin}`));
+    assert.ok(readme.includes(`"args": ["-y", "${pin}"]`));
+    for (const m of readme.matchAll(/sagemath-mcp-server@([0-9][^\s"`]*)/g)) assert.equal(m[1], pkg.version);
+  });
+});
+
+describe("full plugin (plugin-local/): starts the server", () => {
+  const plugin = json("plugin-local/.claude-plugin/plugin.json");
+  const mcp = json("plugin-local/.mcp.json");
   const marketplace = json(".claude-plugin/marketplace.json");
 
-  it("carries the package version everywhere", () => {
+  it("carries the package version and its own name", () => {
     assert.equal(plugin.version, pkg.version);
-    const entry = marketplace.plugins.find((p: any) => p.name === plugin.name);
-    assert.ok(entry, "marketplace lists the plugin");
+    assert.equal(plugin.name, "sage-math-tools-local");
+    assert.equal(plugin.license, "CC0-1.0");
+    assert.ok(wordCount("plugin-local/README.md") >= 40);
+  });
+
+  it("is the plugin this repository's marketplace offers", () => {
+    assert.equal(marketplace.plugins.length, 1);
+    const entry = marketplace.plugins[0];
+    assert.equal(entry.name, plugin.name);
+    assert.equal(entry.source, "./plugin-local");
     assert.equal(entry.version, pkg.version);
-    assert.equal(entry.source, "./plugin");
   });
 
   it("starts the server with npx pinned to this exact version", () => {
     const server = mcp.mcpServers.sagemath;
     assert.equal(server.command, "npx");
-    assert.deepEqual(server.args, ["-y", `${pkg.name}@${pkg.version}`]);
+    assert.deepEqual(server.args, ["-y", pin]);
     assert.equal(server.env, undefined);
   });
 
-  it("has a valid name, a license and a README long enough to list", () => {
-    assert.match(plugin.name, /^[a-z0-9][a-z0-9-]{0,62}[a-z0-9]$/);
-    assert.equal(plugin.license, "CC0-1.0");
-    assert.ok(fs.existsSync(path.join(root, "plugin", "LICENSE")));
-    const prose = read("plugin/README.md").replace(/```[\s\S]*?```/g, "");
-    assert.ok(prose.split(/\s+/).filter(Boolean).length >= 40);
+  it("ships no package manifest, lockfile or system file", () => {
+    const names = filesIn("plugin-local").map((f) => path.posix.basename(f));
+    for (const banned of ["package.json", "package-lock.json", ".npmrc", ".DS_Store", "Thumbs.db", "CLAUDE.md"]) {
+      assert.ok(!names.includes(banned), `${banned} must not be in plugin-local/`);
+    }
+  });
+});
+
+describe("listing icon", () => {
+  // The directory reads the icon from plugin.json's `icon` field, not from
+  // the file name, so a bundled image with no field leaves the listing bare.
+  for (const dir of ["plugin", "plugin-local"]) {
+    it(`${dir} names its icon in plugin.json and the file is a square PNG`, () => {
+      const manifest = json(`${dir}/.claude-plugin/plugin.json`);
+      assert.equal(manifest.icon, "./.claude-plugin/icon.png");
+      const png = fs.readFileSync(path.join(root, dir, manifest.icon));
+      assert.equal(png.subarray(1, 4).toString("latin1"), "PNG");
+      const width = png.readUInt32BE(16);
+      const height = png.readUInt32BE(20);
+      assert.equal(width, height);
+      assert.ok(width >= 512 && width <= 2048);
+      assert.ok(png.length < 2 * 1024 * 1024);
+    });
+  }
+});
+
+describe("the symbolic-math skill", () => {
+  const skill = read("plugin/skills/symbolic-math/SKILL.md");
+
+  it("is the same file in both plugins", () => {
+    assert.equal(read("plugin-local/skills/symbolic-math/SKILL.md"), skill);
   });
 
-  it("the skill names only tools the server registers", () => {
-    const skill = read("plugin/skills/symbolic-math/SKILL.md");
+  it("has front matter and pins the setup command to this version", () => {
     assert.match(skill, /^---\nname: symbolic-math\ndescription: .+\n---\n/);
+    assert.ok(skill.includes(`npx -y ${pin}`));
+  });
+
+  it("names only tools the server registers", () => {
     const named = new Set(skill.match(/sage_[a-z_]+/g));
     const registered = new Set<string>();
     for (const file of fs.readdirSync(path.join(root, "src", "tools"))) {
@@ -54,19 +144,5 @@ describe("Claude plugin", () => {
     }
     assert.equal(registered.size, 10);
     assert.deepEqual([...named].sort(), [...registered].sort());
-  });
-
-  it("ships no package manifest, lockfile or system file in the plugin folder", () => {
-    const names: string[] = [];
-    const walk = (dir: string) => {
-      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-        names.push(entry.name);
-        if (entry.isDirectory()) walk(path.join(dir, entry.name));
-      }
-    };
-    walk(path.join(root, "plugin"));
-    for (const banned of ["package.json", "package-lock.json", ".npmrc", ".DS_Store", "Thumbs.db", "CLAUDE.md"]) {
-      assert.ok(!names.includes(banned), `${banned} must not be in plugin/`);
-    }
   });
 });
