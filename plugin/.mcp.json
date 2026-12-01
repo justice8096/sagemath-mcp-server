@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sagemath": {
+      "command": "npx",
+      "args": ["-y", "@justice8096/sagemath-mcp-server@1.2.0"]
+    }
+  }
+}

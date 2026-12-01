@@ -1,74 +1,64 @@
-# Anthropic Connectors Directory — Submission Notes
+# Claude directory submission notes
 
-> Status as of 2026-05-18: **prep complete, submission paused pending user-supplied artifacts (logo + screenshots).** All textual artifacts and the MCPB bundle build are in place.
+Status as of 2026-12-01: the plugin folder is built and validates locally. Not yet submitted.
 
-## Submission URL
+## What changed since the May 2026 notes
 
-**Desktop Extension submission form:** https://clau.de/desktop-extention-submission
+The directory no longer accepts desktop extensions (MCPB) and those listings are deprecated. A local MCP server is listed by shipping it inside a plugin. The earlier notes pointed at the desktop-extension form; that route is closed.
 
-The directory accepts three server types: (1) remote MCP servers, (2) **desktop extensions packaged as MCPB**, (3) MCP Apps with interactive UI. SageMath is type 2 — it runs locally (spawns a SageMath subprocess) and has no OAuth/SaaS surface.
+- Portal: https://claude.ai/directory/manage
+- How to submit: https://claude.com/docs/plugins/submit.md
+- What the checks look for: https://claude.com/docs/plugins/pre-submission-checklist.md
+- Policy: https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy
 
-Email `mcp-review@anthropic.com` if the form is blocked.
+## What is submitted
 
-## Pre-built artifacts in this repo
+The folder `plugin/` in this repository.
 
-| Artifact | Path | Notes |
-|---|---|---|
-| **MCPB bundle** | `sagemath-mcp-server-1.0.1.mcpb` (gitignored — regenerate via `npx mcpb pack`) | 13.5 MB compressed, 45.6 MB unpacked, 3162 files. Built from `manifest.json` at the repo root + the existing `build/` output. |
-| **Top-level MCPB manifest** | `manifest.json` | Declares 10 tools, two optional user_config env vars (SAGE_TIMEOUT, SAGE_DOCKER_IMAGE), compatibility (darwin/win32/linux, Node ≥ 18). Validates clean against the `0.3` schema. |
-| **Privacy policy** | `PRIVACY.md` | Boilerplate — no data collected, all execution local, third-party invocation (SageMath subprocess, Docker Hub pull) explicitly named. |
-| **Documentation link** | https://github.com/justice8096/sagemath-mcp-server#readme | The README written for v1.0.0; sufficient as the public docs link Anthropic asks for. |
+| File | Purpose |
+|---|---|
+| `plugin/.claude-plugin/plugin.json` | Name `sage-math-tools`, version, description, author, license |
+| `plugin/.claude-plugin/icon.png` | 1024 x 1024 listing icon. The portal takes the icon only once, the first time the plugin is saved or submitted |
+| `plugin/.mcp.json` | Starts the server with `npx -y @justice8096/sagemath-mcp-server@<version>`, pinned to an exact version |
+| `plugin/skills/symbolic-math/SKILL.md` | Tells Claude when to use the tools and how to write inputs |
+| `plugin/README.md` | Becomes the listing description. States what the plugin runs, downloads and sends |
+| `plugin/LICENSE` | CC0-1.0 |
 
-## Form fields — pre-filled answers
+`.claude-plugin/marketplace.json` at the repository root lets Claude Code install the plugin straight from this repository for testing.
 
-When you sit down to submit, paste these:
+## Portal fields
 
-- **Server name:** SageMath MCP Server
-- **Short description (≤120 chars):** 10 symbolic-math tools for LLMs via SageMath's full computer algebra system.
-- **Server URL / package identifier:** `@justice8096/sagemath-mcp-server` on npm; `io.github.justice8096/sagemath-mcp-server` on the Official MCP Registry.
-- **Repository URL:** https://github.com/justice8096/sagemath-mcp-server
-- **License:** CC0-1.0 (wrapper). SageMath itself is GPL-3.0; subprocess aggregation model keeps the licenses independent (per the [GNU GPL FAQ on aggregation](https://www.gnu.org/licenses/gpl-faq.en.html)).
-- **Documentation link:** https://github.com/justice8096/sagemath-mcp-server#readme
-- **Privacy policy:** https://github.com/justice8096/sagemath-mcp-server/blob/main/PRIVACY.md
-- **Test account / credentials:** N/A — no authentication required for local stdio transport. For HTTP transport, the optional `API_KEY` env var gates access but is not part of the extension's default install.
-- **OAuth callback URIs:** N/A — no OAuth.
+| Step | Value |
+|---|---|
+| What to submit | Plugin bundle |
+| Repository | `justice8096/sagemath-mcp-server` |
+| Plugin path | `plugin` |
+| Branch or tag | leave empty (follows `main`) |
+| Reads or stores personal data | No |
+| Sends data to services other than declared connectors | No. The user's machine contacts the npm registry to fetch the pinned package, and Docker Hub for the SageMath image in Docker mode. No conversation data is sent anywhere |
+| Data retention | Not applicable. Nothing is stored; tool calls are logged to the server's standard error on the user's machine |
+| Intended for people under 18 | No |
+| Contact email | justice8096@gmail.com |
 
-## What still needs your input
+## Holds to expect
 
-These cannot be auto-generated and need you to supply them:
+These are holds for a reviewer, not rejections.
 
-1. **Server logo** — SVG preferred, or PNG ≥ 256×256. Visually should suggest "SageMath" or "symbolic math" or "computer algebra"; something distinct from a generic calculator icon. SageMath's own logo is a stylized "σ" inside a hexagon (https://www.sagemath.org/pix/sage_logo.svg) — you cannot use that directly without permission, but an inspired-by design is fair. **Decision needed:** commission, sketch yourself, or use a public-domain math glyph (e.g., the ∮ contour integral or the ∂ partial-derivative symbol).
-2. **3-5 promotional screenshots, ≥ 1000 px wide, no visible prompts** — for SageMath this is awkward because the "UI" is just the model's response in Claude Desktop after invoking a tool. Reasonable options:
-   - A screenshot of Claude Desktop showing a `sage_solve_equation` tool call rendering the symbolic solution.
-   - A screenshot of a `sage_plot` invocation rendering the base64 PNG inline.
-   - A screenshot of a LaTeX-rendered output from `sage_latex_convert`.
-   - The README on GitHub with the tools table visible.
-   - The npm package page.
-3. **Favicon verification** — the form will likely ask for an emoji-equivalent or favicon path. Once you have the logo, this falls out for free.
+- **Runs a pinned npx or uvx package.** Always held: the package's own dependencies resolve at install time.
+- **Name may be confused with an existing listing / known brand.** Possible, because the name contains "sage" and the README names SageMath. The plugin wraps SageMath and says so; it does not present itself as an official SageMath project.
+- **Security scan.** `sage_evaluate` runs arbitrary SageMath (Python) on the user's machine. It is annotated as not read-only and destructive, so Claude asks before each call, and the README says this plainly. The other nine tools accept plain mathematics only.
 
-## Build verification before submission
+## Before submitting
 
-```powershell
-cd D:\sagemath-mcp-server
-npm install
-npm run build
-npx mcpb validate manifest.json
-npx mcpb pack . sagemath-mcp-server-1.0.1.mcpb
-```
+1. From the repository root: `claude plugin validate ./plugin` and `claude plugin validate .`
+2. Install it locally and run the README prompts: `/plugin install sage-math-tools --marketplace justice8096/sagemath-mcp-server`
+3. Connect GitHub on claude.ai for the organization you submit from.
 
-The pack step regenerates the `.mcpb` file deterministically — bump the filename to match `manifest.json#/version` for each new release.
+## Each release
 
-## Review expectations
+`tests/plugin.test.ts` fails if the plugin version, the marketplace entry or the npx pin differ from `package.json`. Bump all of them with the version. The directory follows `main`, and the package is published from the tag, so between the merge and the publish the pin names a version that is not on npm yet. Tag straight after merging a version bump.
 
-Per Anthropic's documentation, the Connectors Directory team reviews submissions manually. Multi-day turnaround. They look at:
+## Other listings
 
-- Tool descriptions (already polished — see `manifest.json#/tools`)
-- Privacy posture (PRIVACY.md addresses this explicitly)
-- Whether the extension actually works (they will install the MCPB and exercise tools)
-- Whether the documentation matches the implementation
-
-If they reject, common reasons would be: missing or poor-quality logo; missing screenshots; tool descriptions that don't match what the tools actually do; failure to install due to missing dependencies (SageMath subprocess error from a clean Docker-less environment — but the error message is clear and points the user at the install docs).
-
-## Related entries
-
-- **Already published 2026-05-18** to the Official MCP Registry as `io.github.justice8096/sagemath-mcp-server@1.0.1` (https://registry.modelcontextprotocol.io/v0/servers?search=sagemath). That's a separate registry — protocol-level, self-service, accessible to community aggregators. The Connectors Directory submission gets first-class Claude UI integration on top of that.
+- npm: `@justice8096/sagemath-mcp-server`
+- MCP Registry: `io.github.justice8096/sagemath-mcp-server`. The registry does not follow npm; publish `server.json` to it after each release.
