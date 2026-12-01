@@ -29,7 +29,7 @@ The folder `plugin/` in this repository (skills only).
 | File | Purpose |
 |---|---|
 | `plugin/.claude-plugin/plugin.json` | Name `sage-math-tools`, version, description, author, license |
-| `plugin/.claude-plugin/icon.png` | 1024 x 1024 listing icon. The portal takes the icon only once, the first time the plugin is saved or submitted |
+| `plugin/.claude-plugin/icon.png` | 1024 x 1024 listing icon, named by the `icon` field in `plugin.json` (the directory reads the field, not the file name). The portal takes the icon only once, the first time the plugin is saved or submitted |
 | `plugin/skills/symbolic-math/SKILL.md` | Tells Claude when to use the tools and how to write inputs |
 | `plugin/README.md` | Becomes the listing description. Gives the one-time setup for the server (`claude mcp add ...`, pinned) and states what runs, downloads and sends |
 | `plugin/LICENSE` | CC0-1.0 |

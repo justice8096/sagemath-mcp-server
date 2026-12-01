@@ -12,6 +12,10 @@
 
 Neither plugin is part of the npm package.
 
+### Fixed
+
+- Both plugin manifests now set `icon` to `./.claude-plugin/icon.png`. The directory reads the listing icon from that field, not from the file name, so the bundled image was being ignored.
+
 ### Changed
 
 - `SUBMISSION-NOTES.md` rewritten for the plugin route.

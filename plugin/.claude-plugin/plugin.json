@@ -3,6 +3,7 @@
   "displayName": "Sage Math Tools",
   "version": "1.2.0",
   "description": "Skill for exact symbolic math with SageMath: tells Claude when and how to use the SageMath tools for solving, calculus, factoring, matrices, number theory, plots and LaTeX. The tools come from a local server you add once.",
+  "icon": "./.claude-plugin/icon.png",
   "author": {
     "name": "Justice E. Chase",
     "url": "https://github.com/justice8096"

@@ -106,6 +106,24 @@ describe("full plugin (plugin-local/): starts the server", () => {
   });
 });
 
+describe("listing icon", () => {
+  // The directory reads the icon from plugin.json's `icon` field, not from
+  // the file name, so a bundled image with no field leaves the listing bare.
+  for (const dir of ["plugin", "plugin-local"]) {
+    it(`${dir} names its icon in plugin.json and the file is a square PNG`, () => {
+      const manifest = json(`${dir}/.claude-plugin/plugin.json`);
+      assert.equal(manifest.icon, "./.claude-plugin/icon.png");
+      const png = fs.readFileSync(path.join(root, dir, manifest.icon));
+      assert.equal(png.subarray(1, 4).toString("latin1"), "PNG");
+      const width = png.readUInt32BE(16);
+      const height = png.readUInt32BE(20);
+      assert.equal(width, height);
+      assert.ok(width >= 512 && width <= 2048);
+      assert.ok(png.length < 2 * 1024 * 1024);
+    });
+  }
+});
+
 describe("the symbolic-math skill", () => {
   const skill = read("plugin/skills/symbolic-math/SKILL.md");
 
