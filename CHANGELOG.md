@@ -14,6 +14,10 @@ Dependency security release. Tool behaviour is unchanged; two visible details di
 - Validation error text now uses zod 4's wording, for example "Too big: expected number to be <=100" where 1.1.2 said "Number must be less than or equal to 100", and "Invalid input: expected string, received undefined" where it said "Required". The math-only and variable-name messages written in this project are unchanged.
 - The tool input schemas in `tools/list` no longer carry `"additionalProperties": false`. Unknown arguments are ignored at run time, as before.
 
+### Fixed
+
+- `sbom.cdx.json` in 1.1.2 left out three production packages (`zod`, `zod-to-json-schema`, `safer-buffer`): `npm sbom --omit dev` drops packages that a development dependency also uses. The file is now generated from a production-only install and matches `npm ls --omit=dev`.
+
 ## 1.1.2 - 2026-12-01
 
 Dependency security release. No change to how the server behaves.
