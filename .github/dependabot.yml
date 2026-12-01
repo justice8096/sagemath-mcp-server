@@ -1,0 +1,24 @@
+# Keeps npm dependencies and GitHub Actions up to date, and opens security
+# updates when an advisory lands. Minor and patch npm updates arrive as one
+# grouped pull request a week; major versions come one at a time.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Type definitions follow the oldest supported Node (engines: >=18),
+      # not the newest release.
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
