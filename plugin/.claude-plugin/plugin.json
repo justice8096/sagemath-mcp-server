@@ -2,7 +2,7 @@
   "name": "sage-math-tools",
   "displayName": "Sage Math Tools",
   "version": "1.2.0",
-  "description": "Exact symbolic math for Claude through a local SageMath: solve, differentiate, integrate, factor, simplify, matrices, number theory, plots and LaTeX.",
+  "description": "Skill for exact symbolic math with SageMath: tells Claude when and how to use the SageMath tools for solving, calculus, factoring, matrices, number theory, plots and LaTeX. The tools come from a local server you add once.",
   "author": {
     "name": "Justice E. Chase",
     "url": "https://github.com/justice8096"
@@ -10,5 +10,14 @@
   "homepage": "https://github.com/justice8096/sagemath-mcp-server#readme",
   "repository": "https://github.com/justice8096/sagemath-mcp-server",
   "license": "CC0-1.0",
-  "keywords": ["math", "symbolic", "algebra", "calculus", "number-theory", "matrix", "latex", "plot"]
+  "keywords": [
+    "math",
+    "symbolic",
+    "algebra",
+    "calculus",
+    "number-theory",
+    "matrix",
+    "latex",
+    "plot"
+  ]
 }

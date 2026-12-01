@@ -7,6 +7,16 @@ description: Use when a question needs an exact mathematical result rather than 
 
 Use the `sagemath` tools for any calculation where a wrong digit or a dropped term matters. Do the reasoning yourself; hand the mechanical step to the tool, then explain the result.
 
+## If the tools are not available
+
+The tools are named `sage_solve_equation`, `sage_differentiate` and so on, and come from an MCP server called `sagemath`. If none of them is available in this session, the server has not been added yet. Tell the user, once, that exact results need the SageMath server and that the plugin's README has the setup. In Claude Code the setup is this one command, run in a terminal:
+
+```
+claude mcp add --scope user sagemath -- npx -y @justice8096/sagemath-mcp-server@1.2.0
+```
+
+It needs Node.js 20 or later, and either SageMath or a running Docker on the same machine. Until the tools are available, do the calculation by hand if asked, and say plainly that the result was not checked by SageMath.
+
 ## Pick the narrowest tool
 
 Nine of the ten tools accept plain mathematics only and cannot run code. Prefer them.

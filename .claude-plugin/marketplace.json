@@ -1,14 +1,14 @@
 {
   "name": "sagemath-mcp-server",
-  "description": "Marketplace for the Sage Math Tools plugin: exact symbolic math for Claude through a local SageMath.",
+  "description": "Marketplace for Sage Math Tools with its local SageMath server: exact symbolic math for Claude.",
   "owner": {
     "name": "Justice E. Chase",
     "url": "https://github.com/justice8096"
   },
   "plugins": [
     {
-      "name": "sage-math-tools",
-      "source": "./plugin",
+      "name": "sage-math-tools-local",
+      "source": "./plugin-local",
       "description": "Exact symbolic math for Claude through a local SageMath: solve, differentiate, integrate, factor, simplify, matrices, number theory, plots and LaTeX.",
       "version": "1.2.0",
       "license": "CC0-1.0"
