@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **Claude plugin** in `plugin/` (`sage-math-tools`): starts this server with a pinned `npx` command and adds a `symbolic-math` skill that tells Claude when to use the tools and how to write their inputs. This is the route for listing a local MCP server in the Claude directory, which no longer accepts desktop extensions. The plugin is not part of the npm package.
+- `.claude-plugin/marketplace.json`, so Claude Code can install the plugin from this repository.
+- `tests/plugin.test.ts`: the plugin version, the marketplace entry and the npx pin must match `package.json`.
+
+### Changed
+
+- `SUBMISSION-NOTES.md` rewritten for the plugin route.
+
 ## 1.2.0 - 2026-12-01
 
 Protocol release. The server now speaks MCP `2026-07-28` as well as the 2025-era protocol. The ten tools and what they compute are unchanged.
