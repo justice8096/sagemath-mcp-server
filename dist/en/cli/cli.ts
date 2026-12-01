@@ -2,7 +2,7 @@
 // Auto-generated CLI — project name is read from manifest at build time
 // Run: tsx cli.ts <command> [--param value ...]
 
-const VERSION = "1.1.3";
+const VERSION = "1.2.0";
 const NAME = "SageMath MCP Server";
 
 function showHelp(): void {

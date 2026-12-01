@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:65b2ed03-fc0f-4822-ba78-e3365bc3ac66",
+  "serialNumber": "urn:uuid:0375b466-14f8-4960-afa3-8b47f1a60a91",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-01T11:05:44.808Z",
+    "timestamp": "2026-12-01T11:36:19.914Z",
     "lifecycles": [
       {
         "phase": "build"
@@ -19,14 +19,14 @@
       }
     ],
     "component": {
-      "bom-ref": "@justice8096/sagemath-mcp-server@1.1.3",
+      "bom-ref": "@justice8096/sagemath-mcp-server@1.2.0",
       "type": "application",
       "name": "sagemath-mcp-server",
-      "version": "1.1.3",
+      "version": "1.2.0",
       "scope": "required",
       "author": "Justice E. Chase",
       "description": "MCP server providing symbolic mathematics via SageMath computer algebra system",
-      "purl": "pkg:npm/%40justice8096/sagemath-mcp-server@1.1.3",
+      "purl": "pkg:npm/%40justice8096/sagemath-mcp-server@1.2.0",
       "properties": [
         {
           "name": "cdx:npm:package:path",
@@ -106,24 +106,24 @@
       ]
     },
     {
-      "bom-ref": "@modelcontextprotocol/sdk@1.32.2",
+      "bom-ref": "@modelcontextprotocol/core@2.4.0",
       "type": "library",
-      "name": "@modelcontextprotocol/sdk",
-      "version": "1.32.2",
+      "name": "@modelcontextprotocol/core",
+      "version": "2.4.0",
       "scope": "required",
       "author": "Anthropic, PBC",
-      "description": "Model Context Protocol implementation for TypeScript",
-      "purl": "pkg:npm/%40modelcontextprotocol/sdk@1.32.2",
+      "description": "Model Context Protocol for TypeScript \u2014 public Zod schemas (spec + OAuth/OpenID)",
+      "purl": "pkg:npm/%40modelcontextprotocol/core@2.4.0",
       "properties": [
         {
           "name": "cdx:npm:package:path",
-          "value": "node_modules/@modelcontextprotocol/sdk"
+          "value": "node_modules/@modelcontextprotocol/core"
         }
       ],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@modelcontextprotocol/sdk/-/sdk-1.32.2.tgz"
+          "url": "https://registry.npmjs.org/@modelcontextprotocol/core/-/core-2.4.0.tgz"
         },
         {
           "type": "vcs",
@@ -141,991 +141,107 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "496b15b47ff4bd42d2412b6867ac711f62b4f4b8bc7d7613302eb865ea2009da59dd74a2d5e08f381c95d4ea6e271b88dce7261e1a2c0d66328a2d3bb693ec2f"
+          "content": "cfc4012aa75f5cb3f390b42e1b8c69f21ad510c9b53d9d4883130ddac31b26216200a3965e7033a205e7d96e1aa880653f579ae94e728aa56abaf50d3350a3e9"
         }
       ],
       "licenses": [
         {
           "license": {
-            "id": "MIT"
+            "id": "Apache-2.0"
           }
         }
       ]
     },
     {
-      "bom-ref": "accepts@2.0.0",
+      "bom-ref": "@modelcontextprotocol/node@2.1.2",
       "type": "library",
-      "name": "accepts",
-      "version": "2.0.0",
+      "name": "@modelcontextprotocol/node",
+      "version": "2.1.2",
       "scope": "required",
-      "description": "Higher-level content negotiation",
-      "purl": "pkg:npm/accepts@2.0.0",
+      "author": "Anthropic, PBC",
+      "description": "Model Context Protocol implementation for TypeScript - Node.js middleware",
+      "purl": "pkg:npm/%40modelcontextprotocol/node@2.1.2",
       "properties": [
         {
           "name": "cdx:npm:package:path",
-          "value": "node_modules/@modelcontextprotocol/sdk/node_modules/accepts"
+          "value": "node_modules/@modelcontextprotocol/node"
         }
       ],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/accepts/-/accepts-2.0.0.tgz"
+          "url": "https://registry.npmjs.org/@modelcontextprotocol/node/-/node-2.1.2.tgz"
         },
         {
           "type": "vcs",
-          "url": "git+https://github.com/jshttp/accepts.git"
+          "url": "git+https://github.com/modelcontextprotocol/typescript-sdk.git"
         },
         {
           "type": "website",
-          "url": "https://github.com/jshttp/accepts#readme"
+          "url": "https://modelcontextprotocol.io"
         },
         {
           "type": "issue-tracker",
-          "url": "https://github.com/jshttp/accepts/issues"
+          "url": "https://github.com/modelcontextprotocol/typescript-sdk/issues"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "e5cbe0e82b4ac1f81d995a98d562225ca7374356e446a18b8bed96ffa6a8fba63b82efd10b046e021184ce1e41e0a96ccd2b932e0658baa16aa396c89a334a9e"
+          "content": "208708a81a6be8d09042ce438094e0bdb48e030fb789a47fbaabaa83e7b49d709db9d7e33e0ffcd31d13b1e527431d7801402d1387ec24212924a3f26fa58f54"
         }
       ],
       "licenses": [
         {
           "license": {
-            "id": "MIT"
+            "id": "Apache-2.0"
           }
         }
       ]
     },
     {
-      "bom-ref": "body-parser@2.4.0",
+      "bom-ref": "@modelcontextprotocol/server@2.4.0",
       "type": "library",
-      "name": "body-parser",
+      "name": "@modelcontextprotocol/server",
       "version": "2.4.0",
       "scope": "required",
-      "description": "Node.js body parsing middleware",
-      "purl": "pkg:npm/body-parser@2.4.0",
+      "author": "Anthropic, PBC",
+      "description": "Model Context Protocol implementation for TypeScript - Server package",
+      "purl": "pkg:npm/%40modelcontextprotocol/server@2.4.0",
       "properties": [
         {
           "name": "cdx:npm:package:path",
-          "value": "node_modules/@modelcontextprotocol/sdk/node_modules/body-parser"
+          "value": "node_modules/@modelcontextprotocol/server"
         }
       ],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/body-parser/-/body-parser-2.4.0.tgz"
+          "url": "https://registry.npmjs.org/@modelcontextprotocol/server/-/server-2.4.0.tgz"
         },
         {
           "type": "vcs",
-          "url": "git+https://github.com/expressjs/body-parser.git"
+          "url": "git+https://github.com/modelcontextprotocol/typescript-sdk.git"
         },
         {
           "type": "website",
-          "url": "https://github.com/expressjs/body-parser#readme"
+          "url": "https://modelcontextprotocol.io"
         },
         {
           "type": "issue-tracker",
-          "url": "https://github.com/expressjs/body-parser/issues"
+          "url": "https://github.com/modelcontextprotocol/typescript-sdk/issues"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "21f93529c2ebc5a1add6871c41a81034534d3aa46dd4b16e7a11271c7cc1f19e9c460231454d5305a888b14882740fa0cb93cbed8d485f7d4334a9119b1b578d"
+          "content": "ae047dcb149a009f9b72c8bf5eba13fd2d807cf8885a5a17027add7d84829acf62bd58eed22b21bbfc16d09db51e8ebe64e475afb4727916e3891b85f3b8b1e5"
         }
       ],
       "licenses": [
         {
           "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "content-type@2.1.0",
-      "type": "library",
-      "name": "content-type",
-      "version": "2.1.0",
-      "scope": "required",
-      "author": "Douglas Christopher Wilson",
-      "description": "Create and parse HTTP Content-Type header",
-      "purl": "pkg:npm/content-type@2.1.0",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@modelcontextprotocol/sdk/node_modules/body-parser/node_modules/content-type"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/content-type/-/content-type-2.1.0.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/jshttp/content-type.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/jshttp/content-type#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/jshttp/content-type/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "9a3ed43d71348daa9a3acba435945411f122d8070bec2fefc26c1c1d5d0ef7b78ed44d69c4166eca3959af1e6c79368d060d54ebea37e70a5adf941f71cfbb6a"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "content-disposition@1.1.0",
-      "type": "library",
-      "name": "content-disposition",
-      "version": "1.1.0",
-      "scope": "required",
-      "author": "Douglas Christopher Wilson",
-      "description": "Create and parse Content-Disposition header",
-      "purl": "pkg:npm/content-disposition@1.1.0",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@modelcontextprotocol/sdk/node_modules/content-disposition"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/content-disposition/-/content-disposition-1.1.0.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/jshttp/content-disposition.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/jshttp/content-disposition#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/jshttp/content-disposition/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "e634421fd67ff8344feeb92f63cdc1fb2188197f7a3987499b39e0aa7c364814b1a8214f774c36926dece626b0a465fc92b9f0486985d055b9361af41df6a2de"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "cookie-signature@1.2.2",
-      "type": "library",
-      "name": "cookie-signature",
-      "version": "1.2.2",
-      "scope": "required",
-      "author": "TJ Holowaychuk",
-      "description": "Sign and unsign cookies",
-      "purl": "pkg:npm/cookie-signature@1.2.2",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@modelcontextprotocol/sdk/node_modules/cookie-signature"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/cookie-signature/-/cookie-signature-1.2.2.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/visionmedia/node-cookie-signature.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/visionmedia/node-cookie-signature#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/visionmedia/node-cookie-signature/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "0fbeae53bdee9525eb0f5517178284d93331555c21b270a07c0c9383d93c3fa2866639572ab38b7b874940a2370718b9c237ac6681572561253560633d931b86"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "debug@4.4.3",
-      "type": "library",
-      "name": "debug",
-      "version": "4.4.3",
-      "scope": "required",
-      "author": "Josh Junon",
-      "description": "Lightweight debugging utility for Node.js and the browser",
-      "purl": "pkg:npm/debug@4.4.3",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@modelcontextprotocol/sdk/node_modules/debug"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git://github.com/debug-js/debug.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/debug-js/debug#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/debug-js/debug/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "446c305a7c10be455f6af295b76d8518bc3ec5849dcc04709b4aeee83853540dee994e6165cdbc57790ee2cb6062bcab4e52e9baf808f468a28e5b408cd6dca8"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "express@5.2.1",
-      "type": "library",
-      "name": "express",
-      "version": "5.2.1",
-      "scope": "required",
-      "author": "TJ Holowaychuk",
-      "description": "Fast, unopinionated, minimalist web framework",
-      "purl": "pkg:npm/express@5.2.1",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@modelcontextprotocol/sdk/node_modules/express"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/express/-/express-5.2.1.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/expressjs/express.git"
-        },
-        {
-          "type": "website",
-          "url": "https://expressjs.com/"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/expressjs/express/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "8484b889d5966a2ebd35ecc8751b76c455687da1788fee8834ea4995538b0cef335c6a54544573218935d94522d89ce313358bdc8380c5c4ee6e0cfd3e8d325f"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "finalhandler@2.1.1",
-      "type": "library",
-      "name": "finalhandler",
-      "version": "2.1.1",
-      "scope": "required",
-      "author": "Douglas Christopher Wilson",
-      "description": "Node.js final http responder",
-      "purl": "pkg:npm/finalhandler@2.1.1",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@modelcontextprotocol/sdk/node_modules/finalhandler"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/finalhandler/-/finalhandler-2.1.1.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/pillarjs/finalhandler.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/pillarjs/finalhandler#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/pillarjs/finalhandler/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "4bc2a866045937e6b9acdc2a4f195965e3e34ffe1c9e6d11395ef42de7511d9d29f2ef5f4480f484951942990a2f3ae8f0b7e60bcb31db76d8ead54dc6ff2940"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "fresh@2.0.0",
-      "type": "library",
-      "name": "fresh",
-      "version": "2.0.0",
-      "scope": "required",
-      "author": "TJ Holowaychuk",
-      "description": "HTTP response freshness testing",
-      "purl": "pkg:npm/fresh@2.0.0",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@modelcontextprotocol/sdk/node_modules/fresh"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/fresh/-/fresh-2.0.0.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/jshttp/fresh.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/jshttp/fresh#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/jshttp/fresh/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "471fd6c9c67ad0739aa8b2808ba70744a288ef3c566c9df53219ed9adc0ca1a4de17b5c51fd861069f2f21368c89d7e58d143a7985822a46932beca45491cfd8"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "iconv-lite@0.7.3",
-      "type": "library",
-      "name": "iconv-lite",
-      "version": "0.7.3",
-      "scope": "required",
-      "author": "Alexander Shtuchkin",
-      "description": "Convert character encodings in pure javascript.",
-      "purl": "pkg:npm/iconv-lite@0.7.3",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@modelcontextprotocol/sdk/node_modules/iconv-lite"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.3.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/pillarjs/iconv-lite.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/pillarjs/iconv-lite"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/pillarjs/iconv-lite/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "20a5e9bc8ce39c2f574c051b54170c7c64b410f6885ed5babfecebf91469fa1a942c4a68d28c196b1eb0c91c0f3896d66f38d8b29430bac4ec7d5af489f878b9"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "media-typer@1.1.0",
-      "type": "library",
-      "name": "media-typer",
-      "version": "1.1.0",
-      "scope": "required",
-      "author": "Douglas Christopher Wilson",
-      "description": "Simple RFC 6838 media type parser and formatter",
-      "purl": "pkg:npm/media-typer@1.1.0",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@modelcontextprotocol/sdk/node_modules/media-typer"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/media-typer/-/media-typer-1.1.0.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/jshttp/media-typer.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/jshttp/media-typer#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/jshttp/media-typer/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "6a2b27ac33f818d7b4e9470a1675796df30d3c1530e23b0b19a5b059f9c7defd361a706e5d7d8c0959f945bad6a348f7a5ccd48a561b96aedf43b370dade572b"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "merge-descriptors@2.0.0",
-      "type": "library",
-      "name": "merge-descriptors",
-      "version": "2.0.0",
-      "scope": "required",
-      "description": "Merge objects using their property descriptors",
-      "purl": "pkg:npm/merge-descriptors@2.0.0",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@modelcontextprotocol/sdk/node_modules/merge-descriptors"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/merge-descriptors/-/merge-descriptors-2.0.0.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/sindresorhus/merge-descriptors.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/sindresorhus/merge-descriptors#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/sindresorhus/merge-descriptors/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "4a7937d785796b214b869ddf914444b9be96b6305f3dd08f6352e7f3ff26ba7b8bba2621b000600555aca33006f8c58c6d512f71d7296e2f51ef0c36da5f50de"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "mime-db@1.54.0",
-      "type": "library",
-      "name": "mime-db",
-      "version": "1.54.0",
-      "scope": "required",
-      "description": "Media Type Database",
-      "purl": "pkg:npm/mime-db@1.54.0",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@modelcontextprotocol/sdk/node_modules/mime-db"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/mime-db/-/mime-db-1.54.0.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/jshttp/mime-db.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/jshttp/mime-db#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/jshttp/mime-db/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "694e4426e20dd960de982700a76bc505fa7f9b810085626750d492c348b1b3bfe45db77a3e0eb8126c0990d745841f1a5add6c1f60935eb2f1a3f880195de83d"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "mime-types@3.0.2",
-      "type": "library",
-      "name": "mime-types",
-      "version": "3.0.2",
-      "scope": "required",
-      "description": "The ultimate javascript content-type utility.",
-      "purl": "pkg:npm/mime-types@3.0.2",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@modelcontextprotocol/sdk/node_modules/mime-types"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/mime-types/-/mime-types-3.0.2.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/jshttp/mime-types.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/jshttp/mime-types#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/jshttp/mime-types/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "2db833764d21e23ba843d7c22975b86f2d1426a8fe9ce3ab23d309d6c4a3e2723c688d9ea35aa6bd01227b8543d6096c4b6e749f5e4bb16b18b42ba0892b52e4"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "ms@2.1.3",
-      "type": "library",
-      "name": "ms",
-      "version": "2.1.3",
-      "scope": "required",
-      "description": "Tiny millisecond conversion utility",
-      "purl": "pkg:npm/ms@2.1.3",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@modelcontextprotocol/sdk/node_modules/ms"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/vercel/ms.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/vercel/ms#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/vercel/ms/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "e85973b9b4cb646dc9d9afcd542025784863ceae68c601f268253dc985ef70bb2fa1568726afece715c8ebf5d73fab73ed1f7100eb479d23bfb57b45dd645394"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "negotiator@1.0.0",
-      "type": "library",
-      "name": "negotiator",
-      "version": "1.0.0",
-      "scope": "required",
-      "description": "HTTP content negotiation",
-      "purl": "pkg:npm/negotiator@1.0.0",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@modelcontextprotocol/sdk/node_modules/negotiator"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/negotiator/-/negotiator-1.0.0.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/jshttp/negotiator.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/jshttp/negotiator#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/jshttp/negotiator/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "f0e7ecfc051087c31a11cae5ab9c4e5f4090f72a53179765efc9a394c35f38ad3c7f3a604c741140f07170f944b48c34c91a70b3e668ff7afee5645bcbbbb71a"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "qs@6.17.1",
-      "type": "library",
-      "name": "qs",
-      "version": "6.17.1",
-      "scope": "required",
-      "description": "A querystring parser that supports nesting and arrays, with a depth limit",
-      "purl": "pkg:npm/qs@6.17.1",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@modelcontextprotocol/sdk/node_modules/qs"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/qs/-/qs-6.17.1.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/ljharb/qs.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/ljharb/qs"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/ljharb/qs/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "8dddc23a468a5601945be647c841c21bd6c7ed1a1a6a25ae320cec2018d43158cb01a5865a9a14015c258d5bc11f146eff6a841e769d2c666b92eb585013d024"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "send@1.2.1",
-      "type": "library",
-      "name": "send",
-      "version": "1.2.1",
-      "scope": "required",
-      "author": "TJ Holowaychuk",
-      "description": "Better streaming static file server with Range and conditional-GET support",
-      "purl": "pkg:npm/send@1.2.1",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@modelcontextprotocol/sdk/node_modules/send"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/send/-/send-1.2.1.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/pillarjs/send.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/pillarjs/send#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/pillarjs/send/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "d609d97fb0c572821c6a34e34f08f0b838f3bb3e0f3dc6364ad28f96c180435f981f6d08455ac169749699d8e8c1327abbc45cd353e860e1875df3f599871935"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "serve-static@2.2.1",
-      "type": "library",
-      "name": "serve-static",
-      "version": "2.2.1",
-      "scope": "required",
-      "author": "Douglas Christopher Wilson",
-      "description": "Serve static files",
-      "purl": "pkg:npm/serve-static@2.2.1",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@modelcontextprotocol/sdk/node_modules/serve-static"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/serve-static/-/serve-static-2.2.1.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/expressjs/serve-static.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/expressjs/serve-static#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/expressjs/serve-static/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "c515c19f4a4fa904d54220bcc3242b2acd8c3a55f6e334343ce19a8f492e96dbe8382b2d050339caf3a1015494c0e32342d4efb0f5a83421df3c6c1a6902614f"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "type-is@2.1.0",
-      "type": "library",
-      "name": "type-is",
-      "version": "2.1.0",
-      "scope": "required",
-      "description": "Infer the content-type of a request.",
-      "purl": "pkg:npm/type-is@2.1.0",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@modelcontextprotocol/sdk/node_modules/type-is"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/type-is/-/type-is-2.1.0.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/jshttp/type-is.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/jshttp/type-is#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/jshttp/type-is/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "7da607c346a705b73f916177cc54c49f14853801945fd1856ce06d86f0dd2ec22512858e14eb52d3380289063022c90bf6219764bde40170fc3a86781a63004c"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "content-type@2.0.0",
-      "type": "library",
-      "name": "content-type",
-      "version": "2.0.0",
-      "scope": "required",
-      "author": "Douglas Christopher Wilson",
-      "description": "Create and parse HTTP Content-Type header",
-      "purl": "pkg:npm/content-type@2.0.0",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@modelcontextprotocol/sdk/node_modules/type-is/node_modules/content-type"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/content-type/-/content-type-2.0.0.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/jshttp/content-type.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/jshttp/content-type#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/jshttp/content-type/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "8ff3bf77b19c642c8d97bfe1c1901beb4eabcea932bda0dcb4b99c91bc4bcc7bc50734c91ee1847687404dc3f7c884680eb2c790801326ebf36c5969fe48b671"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
+            "id": "Apache-2.0"
           }
         }
       ]
@@ -1166,100 +282,6 @@
         {
           "alg": "SHA-512",
           "content": "3d802d8536b69b654ac6ebd20f70cf0bf1b2f94fac380d4b02e4fc9a4991bafc3e34009269e5c443e34771517bace365eaa71ac55dd4b9e9b06b093eefe4892f"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "ajv@8.20.0",
-      "type": "library",
-      "name": "ajv",
-      "version": "8.20.0",
-      "scope": "required",
-      "author": "Evgeny Poberezkin",
-      "description": "Another JSON Schema Validator",
-      "purl": "pkg:npm/ajv@8.20.0",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/ajv"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/ajv/-/ajv-8.20.0.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/ajv-validator/ajv.git"
-        },
-        {
-          "type": "website",
-          "url": "https://ajv.js.org"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/ajv-validator/ajv/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "4e16e58be3a53a3fa230f60505505f2773a60809da4b2367e0cd6fcfd4fa1a46b926df5b6bf1c8479ea3a32eb9b58ea4c7f142179557341f35f58eff194ac118"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "ajv-formats@3.0.1",
-      "type": "library",
-      "name": "ajv-formats",
-      "version": "3.0.1",
-      "scope": "required",
-      "author": "Evgeny Poberezkin",
-      "description": "Format validation for Ajv v7+",
-      "purl": "pkg:npm/ajv-formats@3.0.1",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/ajv-formats"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/ajv-formats/-/ajv-formats-3.0.1.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/ajv-validator/ajv-formats.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/ajv-validator/ajv-formats#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/ajv-validator/ajv-formats/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "f2252a979d04511fae51c7514371c3a9ae84572a3776870bf20e5627714d7169aeeb621b90652e7bfa44c8b056f1518a2ae7133e0a9e92ce1f214d43038ca8c1"
         }
       ],
       "licenses": [
@@ -1729,100 +751,6 @@
         {
           "alg": "SHA-512",
           "content": "35775873774baf8ee9064a54087b4a4b020e4172d59fc75912ecb06e808e258fe8b00d301522e549ac2bdca37ca97244c97eba15c38d4c7f0422556e2b4cb214"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "cors@2.8.6",
-      "type": "library",
-      "name": "cors",
-      "version": "2.8.6",
-      "scope": "required",
-      "author": "Troy Goode",
-      "description": "Node.js CORS middleware",
-      "purl": "pkg:npm/cors@2.8.6",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/cors"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/cors/-/cors-2.8.6.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/expressjs/cors.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/expressjs/cors#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/expressjs/cors/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "b49b590411c0eaf8c801a17a12721aaba95a0413fd6aafd8de8b9526311fa076d105c1c100761c321ff0f0b0eb9363ef20c32af209a8a5ae43e15f1199baf11b"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "cross-spawn@7.1.2",
-      "type": "library",
-      "name": "cross-spawn",
-      "version": "7.1.2",
-      "scope": "required",
-      "author": "Andr\u00e9 Cruz",
-      "description": "Cross platform child_process#spawn and child_process#spawnSync",
-      "purl": "pkg:npm/cross-spawn@7.1.2",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/cross-spawn"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+ssh://git@github.com/moxystudio/node-cross-spawn.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/moxystudio/node-cross-spawn"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/moxystudio/node-cross-spawn/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "f013cadabfac2960bcb038a74702f0ac532ada55d3041c33618101f4b882ce77ccbab3a2e053af41f96add738b186f873dd3125697be93fb3debe02d0c43a03e"
         }
       ],
       "licenses": [
@@ -2348,100 +1276,6 @@
       ]
     },
     {
-      "bom-ref": "eventsource@3.0.7",
-      "type": "library",
-      "name": "eventsource",
-      "version": "3.0.7",
-      "scope": "required",
-      "author": "Espen Hovlandsdal",
-      "description": "WhatWG/W3C compliant EventSource client for Node.js and browsers",
-      "purl": "pkg:npm/eventsource@3.0.7",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/eventsource"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/eventsource/-/eventsource-3.0.7.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git://git@github.com/EventSource/eventsource.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/EventSource/eventsource#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/EventSource/eventsource/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "0914f5593cae4280fbef5196e7a5c464543f66849f5a27756a52860d832692ddb297c517ad5478a6ca6a58d11ca8abd523383a3c096d5a3c5c4923eb6e803888"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "eventsource-parser@3.0.8",
-      "type": "library",
-      "name": "eventsource-parser",
-      "version": "3.0.8",
-      "scope": "required",
-      "author": "Espen Hovlandsdal",
-      "description": "Streaming, source-agnostic EventSource/Server-Sent Events parser",
-      "purl": "pkg:npm/eventsource-parser@3.0.8",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/eventsource-parser"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/eventsource-parser/-/eventsource-parser-3.0.8.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+ssh://git@github.com/rexxars/eventsource-parser.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/rexxars/eventsource-parser#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/rexxars/eventsource-parser/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "ef44161a4af8b27c6bd0e5cb456b052de4412113ee40ebede2cf10623994966964c9366446a4bb10355166dcd4dd38b20db5d2cda39e1745d42b2f0f721cee91"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "express@4.22.3",
       "type": "library",
       "name": "express",
@@ -2484,147 +1318,6 @@
         {
           "license": {
             "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "express-rate-limit@8.5.2",
-      "type": "library",
-      "name": "express-rate-limit",
-      "version": "8.5.2",
-      "scope": "required",
-      "author": "Nathan Friedly",
-      "description": "Basic IP rate-limiting middleware for Express. Use to limit repeated requests to public APIs and/or endpoints such as password reset.",
-      "purl": "pkg:npm/express-rate-limit@8.5.2",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/express-rate-limit"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/express-rate-limit/-/express-rate-limit-8.5.2.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/express-rate-limit/express-rate-limit.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/express-rate-limit/express-rate-limit"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/express-rate-limit/express-rate-limit/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "e4a6f7e22a4d5faf780c7e3cbcdf62ada935431df49dbd0f2d81d77c9830e18123882dd91266498703a9f957e2098c05cef153741f50900ad84b99176b6731d8"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "fast-deep-equal@3.1.3",
-      "type": "library",
-      "name": "fast-deep-equal",
-      "version": "3.1.3",
-      "scope": "required",
-      "author": "Evgeny Poberezkin",
-      "description": "Fast deep equal",
-      "purl": "pkg:npm/fast-deep-equal@3.1.3",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/fast-deep-equal"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/epoberezkin/fast-deep-equal.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/epoberezkin/fast-deep-equal#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/epoberezkin/fast-deep-equal/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "7f7a90f68432f63d808417bf1fd542f75c0b98a042094fe00ce9ca340606e61b303bb04b2a3d3d1dce4760dcfd70623efb19690c22200da8ad56cd3701347ce1"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "fast-uri@3.1.9",
-      "type": "library",
-      "name": "fast-uri",
-      "version": "3.1.9",
-      "scope": "required",
-      "author": "Vincent Le Goff",
-      "description": "Dependency-free RFC 3986 URI toolbox",
-      "purl": "pkg:npm/fast-uri@3.1.9",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/fast-uri"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.9.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/fastify/fast-uri.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/fastify/fast-uri"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/fastify/fast-uri/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "852ff45addd86b4e37a0a5ecd2c231acca4a4084d784c2c8ad500a2978b8828cc60bdbfb6115959d7219ce334f4ced3633d05dc4b096a8ad7245780dce257225"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause"
           }
         }
       ]
@@ -3052,14 +1745,14 @@
       ]
     },
     {
-      "bom-ref": "hono@4.13.19",
+      "bom-ref": "hono@4.13.23",
       "type": "library",
       "name": "hono",
-      "version": "4.13.19",
+      "version": "4.13.23",
       "scope": "required",
       "author": "Yusuke Wada",
       "description": "Web framework built on Web Standards",
-      "purl": "pkg:npm/hono@4.13.19",
+      "purl": "pkg:npm/hono@4.13.23",
       "properties": [
         {
           "name": "cdx:npm:package:path",
@@ -3069,7 +1762,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/hono/-/hono-4.13.19.tgz"
+          "url": "https://registry.npmjs.org/hono/-/hono-4.13.23.tgz"
         },
         {
           "type": "vcs",
@@ -3087,7 +1780,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "2a65ef4005f07001d5fa6bb36c8c28276de78840799cca0356bf56711914f26be35040a6ff5fbbbf8260a7b3fb6be1fa30b16b87ebd7ac6a271ab192f9141f90"
+          "content": "392f74763edd72c7ed10458239e7fc8d16e71c4e656eb3aad21351aa34b23ec3a768666fbdfa1fd4a4b4e6140d6f89143827c3ab5986dcf987a17dfb0cc9c742"
         }
       ],
       "licenses": [
@@ -3239,53 +1932,6 @@
       ]
     },
     {
-      "bom-ref": "ip-address@10.7.6",
-      "type": "library",
-      "name": "ip-address",
-      "version": "10.7.6",
-      "scope": "required",
-      "author": "Beau Gunderson",
-      "description": "A library for parsing IPv4 and IPv6 IP addresses in node and the browser.",
-      "purl": "pkg:npm/ip-address@10.7.6",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/ip-address"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/ip-address/-/ip-address-10.7.6.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/beaugunderson/ip-address.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/beaugunderson/ip-address#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/beaugunderson/ip-address/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "d342d890ce9bc882daf5e408c7aaa869708ce34c532dde7a019e2fc9a3d6dd84f26f8f556583e8e71b2202ae2db90e78187e11ee055d612709d41ec1efb3ee4e"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "ipaddr.js@1.9.1",
       "type": "library",
       "name": "ipaddr.js",
@@ -3328,241 +1974,6 @@
         {
           "license": {
             "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "is-promise@4.0.0",
-      "type": "library",
-      "name": "is-promise",
-      "version": "4.0.0",
-      "scope": "required",
-      "author": "ForbesLindesay",
-      "description": "Test whether an object looks like a promises-a+ promise",
-      "purl": "pkg:npm/is-promise@4.0.0",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/is-promise"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/is-promise/-/is-promise-4.0.0.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/then/is-promise.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/then/is-promise#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/then/is-promise/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "86fa6823a928ae124c9de8f6f3975283a9eed7e7babb1b3bcc6dc16009b96f2a83b2024d5b0c7333acfa8998808104784c9df42660533b0a99530dd69721f701"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "isexe@2.0.0",
-      "type": "library",
-      "name": "isexe",
-      "version": "2.0.0",
-      "scope": "required",
-      "author": "Isaac Z. Schlueter",
-      "description": "Minimal module to check if a file is executable.",
-      "purl": "pkg:npm/isexe@2.0.0",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/isexe"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/isexe/-/isexe-2.0.0.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/isaacs/isexe.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/isaacs/isexe#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/isaacs/isexe/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "447c4c2e9f659ca1c61d19e0f5016144231b600715a67ebdb2648672addfdfac638155564e18f8aaa2db4cb96aed2b23f01f9f210d44b8210623694ab3241e23"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "ISC"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "jose@6.2.3",
-      "type": "library",
-      "name": "jose",
-      "version": "6.2.3",
-      "scope": "required",
-      "author": "Filip Skokan",
-      "description": "JWA, JWS, JWE, JWT, JWK, JWKS for Node.js, Browser, Cloudflare Workers, Deno, Bun, and other Web-interoperable runtimes",
-      "purl": "pkg:npm/jose@6.2.3",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/jose"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/jose/-/jose-6.2.3.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/panva/jose.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/panva/jose"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/panva/jose/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "61854322740a1497d1ff16b7a2351397c7362a84f088bd51e5683d602c9dc07d31d01f60adbce58391c2ee63230ad5098db43f627184648848e6d0a07d36f81f"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "json-schema-traverse@1.0.0",
-      "type": "library",
-      "name": "json-schema-traverse",
-      "version": "1.0.0",
-      "scope": "required",
-      "author": "Evgeny Poberezkin",
-      "description": "Traverse JSON Schema passing each schema object to callback",
-      "purl": "pkg:npm/json-schema-traverse@1.0.0",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/json-schema-traverse"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/json-schema-traverse/-/json-schema-traverse-1.0.0.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/epoberezkin/json-schema-traverse.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/epoberezkin/json-schema-traverse#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/epoberezkin/json-schema-traverse/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "34cf3f3fd9f75e35e12199f594b86415a0024ce5114178d6855e0103f4673aff31be0aadaa9017f483b89914314b1d51968e2dab37aa6f4b0e96bb9a3b2dddba"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "json-schema-typed@8.0.2",
-      "type": "library",
-      "name": "json-schema-typed",
-      "version": "8.0.2",
-      "scope": "required",
-      "author": "Remy Rylan",
-      "description": "JSON Schema TypeScript definitions with complete inline documentation.",
-      "purl": "pkg:npm/json-schema-typed@8.0.2",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/json-schema-typed"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/json-schema-typed/-/json-schema-typed-8.0.2.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/RemyRylan/json-schema-typed.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/RemyRylan/json-schema-typed/tree/main/dist/node"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/RemyRylan/json-schema-typed/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "7d08685dd72f737576f31ec2ec132ce0fe7e90d96051445eda39944f54fffe8051303aeacb540f7a52629b0646a3b1e0f553d5dc4415e419eae216c5cb6bdeb4"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-2-Clause"
           }
         }
       ]
@@ -3986,53 +2397,6 @@
       ]
     },
     {
-      "bom-ref": "object-assign@4.1.1",
-      "type": "library",
-      "name": "object-assign",
-      "version": "4.1.1",
-      "scope": "required",
-      "author": "Sindre Sorhus",
-      "description": "ES2015 `Object.assign()` ponyfill",
-      "purl": "pkg:npm/object-assign@4.1.1",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/object-assign"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/object-assign/-/object-assign-4.1.1.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/sindresorhus/object-assign.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/sindresorhus/object-assign#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/sindresorhus/object-assign/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "ac98134279149c7d6c170f324fa552537cc3dec5a6bbab19848b1e63c557f8646edcfe85ec5bbe24d0e85df9251256cb2529dcdc55101d57b8714e618fe05c52"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "object-inspect@1.14.0",
       "type": "library",
       "name": "object-inspect",
@@ -4126,53 +2490,6 @@
       ]
     },
     {
-      "bom-ref": "once@1.4.0",
-      "type": "library",
-      "name": "once",
-      "version": "1.4.0",
-      "scope": "required",
-      "author": "Isaac Z. Schlueter",
-      "description": "Run a function exactly one time",
-      "purl": "pkg:npm/once@1.4.0",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/once"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/once/-/once-1.4.0.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git://github.com/isaacs/once.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/isaacs/once#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/isaacs/once/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "94d689808fb643951140191c7042874d038f697754c67659125413658d0c15402e684a9ed44f8dcaf81dcff688c8d8ba67d3333b976fd47f27e7cfc610ba77fb"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "ISC"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "parseurl@1.3.3",
       "type": "library",
       "name": "parseurl",
@@ -4219,53 +2536,6 @@
       ]
     },
     {
-      "bom-ref": "path-key@3.1.1",
-      "type": "library",
-      "name": "path-key",
-      "version": "3.1.1",
-      "scope": "required",
-      "author": "Sindre Sorhus",
-      "description": "Get the PATH environment variable key cross-platform",
-      "purl": "pkg:npm/path-key@3.1.1",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/path-key"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/path-key/-/path-key-3.1.1.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/sindresorhus/path-key.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/sindresorhus/path-key#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/sindresorhus/path-key/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "a2399e374a9dfb2d23b3312da18e3caf43deab97703049089423aee90e5fe3595f92cc17b8ab58ae18284e92e7c887079b6e1486ac7ee53aa6d889d2c0b844e9"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "path-to-regexp@0.1.13",
       "type": "library",
       "name": "path-to-regexp",
@@ -4301,53 +2571,6 @@
         {
           "alg": "SHA-512",
           "content": "03f00634c14dddcf1b3a5bd5f51ade31daefee3b2617d5c87c378277cefe23c44d83ab3bf01849c4cbbaf4d10c1c14891712a275589311daee470124fd620aa8"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "pkce-challenge@5.0.1",
-      "type": "library",
-      "name": "pkce-challenge",
-      "version": "5.0.1",
-      "scope": "required",
-      "author": "crouchcd",
-      "description": "Generate or verify a Proof Key for Code Exchange (PKCE) challenge pair",
-      "purl": "pkg:npm/pkce-challenge@5.0.1",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/pkce-challenge"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/pkce-challenge/-/pkce-challenge-5.0.1.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/crouchcd/pkce-challenge.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/crouchcd/pkce-challenge#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/crouchcd/pkce-challenge/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "c10d1bfd6e05af4d6ab691e5a92aaca5c8f712106f8a6b1d8742a51e11fc1d166732c11ad1e6b67d350b397392f5c710af7a26f86706464e1efa2b2b65657ca9"
         }
       ],
       "licenses": [
@@ -4488,333 +2711,6 @@
         {
           "alg": "SHA-512",
           "content": "1eb82cc7ea2baa8ca09e68456ca68713a736f7a27e1d30105e8c4417a80dba944e9a6189468cb37c6ddc700bdea8206bc2bff6cb143905577f1939796a03b04a"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "raw-body@3.0.2",
-      "type": "library",
-      "name": "raw-body",
-      "version": "3.0.2",
-      "scope": "required",
-      "author": "Jonathan Ong",
-      "description": "Get and validate the raw body of a readable stream.",
-      "purl": "pkg:npm/raw-body@3.0.2",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/raw-body"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/raw-body/-/raw-body-3.0.2.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/stream-utils/raw-body.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/stream-utils/raw-body#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/stream-utils/raw-body/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "2b9cd08c3965c5691fed9e7125d574fc1d164cdab1eafc46ef4cc9138374901b382e8be6118589cd01b10bd6d2f5100abb76e0338d25adde73a0b275d8c43904"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "iconv-lite@0.7.2",
-      "type": "library",
-      "name": "iconv-lite",
-      "version": "0.7.2",
-      "scope": "required",
-      "author": "Alexander Shtuchkin",
-      "description": "Convert character encodings in pure javascript.",
-      "purl": "pkg:npm/iconv-lite@0.7.2",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/raw-body/node_modules/iconv-lite"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.2.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/pillarjs/iconv-lite.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/pillarjs/iconv-lite"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/pillarjs/iconv-lite/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "8a6f438c40d0e79b3d7cbe04633380bf4c8caa6301499a7a1b456f1724cc3ca5b1892047523f4d5bfaaa2e65d4c17aeb33b02fa9295309fbea45bd1c33cc98ab"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "require-from-string@2.0.2",
-      "type": "library",
-      "name": "require-from-string",
-      "version": "2.0.2",
-      "scope": "required",
-      "author": "Vsevolod Strukchinsky",
-      "description": "Require module from string",
-      "purl": "pkg:npm/require-from-string@2.0.2",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/require-from-string"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/require-from-string/-/require-from-string-2.0.2.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/floatdrop/require-from-string.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/floatdrop/require-from-string#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/floatdrop/require-from-string/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "5dfd2759ee91b1ece214cbbe029f5b8a251b9a996ae92f7fa7eef0ed85cffc904786b5030d48706bebc0372b9bbaa7d9593bde53ffc36151ac0c6ed128bfef13"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "router@2.2.0",
-      "type": "library",
-      "name": "router",
-      "version": "2.2.0",
-      "scope": "required",
-      "author": "Douglas Christopher Wilson",
-      "description": "Simple middleware-style router",
-      "purl": "pkg:npm/router@2.2.0",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/router"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/router/-/router-2.2.0.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/pillarjs/router.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/pillarjs/router#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/pillarjs/router/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "9cb4eb50a9b653288beeb9616a9bbf665e3917036091919a0a965b2076a30d883094908eccb4a4f9c20f027b04a95f79e468c82c99ca6dd402d6754fcfe80061"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "debug@4.4.3",
-      "type": "library",
-      "name": "debug",
-      "version": "4.4.3",
-      "scope": "required",
-      "author": "Josh Junon",
-      "description": "Lightweight debugging utility for Node.js and the browser",
-      "purl": "pkg:npm/debug@4.4.3",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/router/node_modules/debug"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git://github.com/debug-js/debug.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/debug-js/debug#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/debug-js/debug/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "446c305a7c10be455f6af295b76d8518bc3ec5849dcc04709b4aeee83853540dee994e6165cdbc57790ee2cb6062bcab4e52e9baf808f468a28e5b408cd6dca8"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "ms@2.1.3",
-      "type": "library",
-      "name": "ms",
-      "version": "2.1.3",
-      "scope": "required",
-      "description": "Tiny millisecond conversion utility",
-      "purl": "pkg:npm/ms@2.1.3",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/router/node_modules/ms"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/vercel/ms.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/vercel/ms#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/vercel/ms/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "e85973b9b4cb646dc9d9afcd542025784863ceae68c601f268253dc985ef70bb2fa1568726afece715c8ebf5d73fab73ed1f7100eb479d23bfb57b45dd645394"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "path-to-regexp@8.4.2",
-      "type": "library",
-      "name": "path-to-regexp",
-      "version": "8.4.2",
-      "scope": "required",
-      "description": "Express style path to RegExp utility",
-      "purl": "pkg:npm/path-to-regexp@8.4.2",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/router/node_modules/path-to-regexp"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/path-to-regexp/-/path-to-regexp-8.4.2.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/pillarjs/path-to-regexp.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/pillarjs/path-to-regexp#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/pillarjs/path-to-regexp/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "a9172e21d3faf4d3e6e2a6c008af9a0e8808e42043322d6329ed2bcb9ad2409cfc2552ec0bb8d5f17a622631912cba25dcdf91e6284661cacf2d39e8ea901d04"
         }
       ],
       "licenses": [
@@ -5102,100 +2998,6 @@
         {
           "license": {
             "id": "ISC"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "shebang-command@2.0.0",
-      "type": "library",
-      "name": "shebang-command",
-      "version": "2.0.0",
-      "scope": "required",
-      "author": "Kevin M\u00e5rtensson",
-      "description": "Get the command from a shebang",
-      "purl": "pkg:npm/shebang-command@2.0.0",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/shebang-command"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/shebang-command/-/shebang-command-2.0.0.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/kevva/shebang-command.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/kevva/shebang-command#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/kevva/shebang-command/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "907c6bdb366962d766acdd6a0e3aeb5ff675ad1d641bc0f1fa09292b51b87979af5ecc26704d614d6056614ce5ada630d7fc99a7a62e0d8efb62dbdb3747660c"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "shebang-regex@3.0.0",
-      "type": "library",
-      "name": "shebang-regex",
-      "version": "3.0.0",
-      "scope": "required",
-      "author": "Sindre Sorhus",
-      "description": "Regular expression for matching a shebang line",
-      "purl": "pkg:npm/shebang-regex@3.0.0",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/shebang-regex"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/shebang-regex/-/shebang-regex-3.0.0.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/sindresorhus/shebang-regex.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/sindresorhus/shebang-regex#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/sindresorhus/shebang-regex/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "efef9d161b5cc77df9dee05aabc0c347836ec417ad0730bb6503a19934089c711de9b4ab5dd884cb30af1b4ed9e3851874b4a1594c97b7933fca1cfc7a471bd4"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
           }
         }
       ]
@@ -5669,100 +3471,6 @@
       ]
     },
     {
-      "bom-ref": "which@2.0.2",
-      "type": "library",
-      "name": "which",
-      "version": "2.0.2",
-      "scope": "required",
-      "author": "Isaac Z. Schlueter",
-      "description": "Like which(1) unix command. Find the first instance of an executable in the PATH.",
-      "purl": "pkg:npm/which@2.0.2",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/which"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/which/-/which-2.0.2.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git://github.com/isaacs/node-which.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/isaacs/node-which#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/isaacs/node-which/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "04b2374e5d535b73ef97bd25df2ab763ae22f9ac29c17aac181616924a8cb676d782b303fb28fbae15b492e103c7325a6171a3116e6881aa4a34c10a34c8e26c"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "ISC"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "wrappy@1.0.2",
-      "type": "library",
-      "name": "wrappy",
-      "version": "1.0.2",
-      "scope": "required",
-      "author": "Isaac Z. Schlueter",
-      "description": "Callback wrapping utility",
-      "purl": "pkg:npm/wrappy@1.0.2",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/wrappy"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/wrappy/-/wrappy-1.0.2.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/npm/wrappy.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/npm/wrappy"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/npm/wrappy/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "9784a9fc346c7a8afdc0be84bd5dbe4ee427eb774c90f8d9feca7d5e48214c46d5f4a94f4b5c54b19deeeff2103b8c31b5c141e1b82940f45c477402bdeccf71"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "ISC"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "zod@4.6.7",
       "type": "library",
       "name": "zod",
@@ -5808,60 +3516,14 @@
           }
         }
       ]
-    },
-    {
-      "bom-ref": "zod-to-json-schema@3.25.2",
-      "type": "library",
-      "name": "zod-to-json-schema",
-      "version": "3.25.2",
-      "scope": "required",
-      "author": "Stefan Terdell",
-      "description": "Converts Zod schemas to Json Schemas",
-      "purl": "pkg:npm/zod-to-json-schema@3.25.2",
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/zod-to-json-schema"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/zod-to-json-schema/-/zod-to-json-schema-3.25.2.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/StefanTerdell/zod-to-json-schema.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/StefanTerdell/zod-to-json-schema#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/StefanTerdell/zod-to-json-schema/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "3bf3e07e7a53d712920de4184827d12391b2de13dff7598a543b982d41d924c883169b6f3f8d4c4a75a87e6f1d9c29b4db9e9935f64833b0d2cee48c0059e31c"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "ISC"
-          }
-        }
-      ]
     }
   ],
   "dependencies": [
     {
-      "ref": "@justice8096/sagemath-mcp-server@1.1.3",
+      "ref": "@justice8096/sagemath-mcp-server@1.2.0",
       "dependsOn": [
-        "@modelcontextprotocol/sdk@1.32.2",
+        "@modelcontextprotocol/node@2.1.2",
+        "@modelcontextprotocol/server@2.4.0",
         "express@4.22.3",
         "zod@4.6.7"
       ]
@@ -5869,214 +3531,35 @@
     {
       "ref": "@hono/node-server@2.1.11",
       "dependsOn": [
-        "hono@4.13.19"
+        "hono@4.13.23"
       ]
     },
     {
-      "ref": "@modelcontextprotocol/sdk@1.32.2",
+      "ref": "@modelcontextprotocol/core@2.4.0",
       "dependsOn": [
+        "zod@4.6.7"
+      ]
+    },
+    {
+      "ref": "@modelcontextprotocol/node@2.1.2",
+      "dependsOn": [
+        "@modelcontextprotocol/server@2.4.0",
         "@hono/node-server@2.1.11",
-        "ajv@8.20.0",
-        "ajv-formats@3.0.1",
-        "content-type@1.0.5",
-        "cors@2.8.6",
-        "cross-spawn@7.1.2",
-        "eventsource@3.0.7",
-        "eventsource-parser@3.0.8",
-        "express@5.2.1",
-        "express-rate-limit@8.5.2",
-        "hono@4.13.19",
-        "jose@6.2.3",
-        "json-schema-typed@8.0.2",
-        "pkce-challenge@5.0.1",
-        "raw-body@3.0.2",
+        "hono@4.13.23"
+      ]
+    },
+    {
+      "ref": "@modelcontextprotocol/server@2.4.0",
+      "dependsOn": [
         "zod@4.6.7",
-        "zod-to-json-schema@3.25.2"
+        "@modelcontextprotocol/core@2.4.0"
       ]
-    },
-    {
-      "ref": "accepts@2.0.0",
-      "dependsOn": [
-        "mime-types@3.0.2",
-        "negotiator@1.0.0"
-      ]
-    },
-    {
-      "ref": "body-parser@2.4.0",
-      "dependsOn": [
-        "bytes@3.1.2",
-        "content-type@2.1.0",
-        "debug@4.4.3",
-        "http-errors@2.0.1",
-        "iconv-lite@0.7.3",
-        "on-finished@2.4.1",
-        "qs@6.17.1",
-        "raw-body@3.0.2",
-        "type-is@2.1.0"
-      ]
-    },
-    {
-      "ref": "content-type@2.1.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "content-disposition@1.1.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "cookie-signature@1.2.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "debug@4.4.3",
-      "dependsOn": [
-        "ms@2.1.3"
-      ]
-    },
-    {
-      "ref": "express@5.2.1",
-      "dependsOn": [
-        "accepts@2.0.0",
-        "body-parser@2.4.0",
-        "content-disposition@1.1.0",
-        "content-type@1.0.5",
-        "cookie@0.7.2",
-        "cookie-signature@1.2.2",
-        "debug@4.4.3",
-        "depd@2.0.0",
-        "encodeurl@2.0.0",
-        "escape-html@1.0.3",
-        "etag@1.8.1",
-        "finalhandler@2.1.1",
-        "fresh@2.0.0",
-        "http-errors@2.0.1",
-        "merge-descriptors@2.0.0",
-        "mime-types@3.0.2",
-        "on-finished@2.4.1",
-        "once@1.4.0",
-        "parseurl@1.3.3",
-        "proxy-addr@2.0.8",
-        "qs@6.17.1",
-        "range-parser@1.2.1",
-        "router@2.2.0",
-        "send@1.2.1",
-        "serve-static@2.2.1",
-        "statuses@2.0.2",
-        "type-is@2.1.0",
-        "vary@1.1.2"
-      ]
-    },
-    {
-      "ref": "finalhandler@2.1.1",
-      "dependsOn": [
-        "debug@4.4.3",
-        "encodeurl@2.0.0",
-        "escape-html@1.0.3",
-        "on-finished@2.4.1",
-        "parseurl@1.3.3",
-        "statuses@2.0.2"
-      ]
-    },
-    {
-      "ref": "fresh@2.0.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "iconv-lite@0.7.3",
-      "dependsOn": [
-        "safer-buffer@2.1.2"
-      ]
-    },
-    {
-      "ref": "media-typer@1.1.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "merge-descriptors@2.0.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "mime-db@1.54.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "mime-types@3.0.2",
-      "dependsOn": [
-        "mime-db@1.54.0"
-      ]
-    },
-    {
-      "ref": "ms@2.1.3",
-      "dependsOn": []
-    },
-    {
-      "ref": "negotiator@1.0.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "qs@6.17.1",
-      "dependsOn": [
-        "es-define-property@1.0.1",
-        "side-channel@1.1.1"
-      ]
-    },
-    {
-      "ref": "send@1.2.1",
-      "dependsOn": [
-        "debug@4.4.3",
-        "encodeurl@2.0.0",
-        "escape-html@1.0.3",
-        "etag@1.8.1",
-        "fresh@2.0.0",
-        "http-errors@2.0.1",
-        "mime-types@3.0.2",
-        "ms@2.1.3",
-        "on-finished@2.4.1",
-        "range-parser@1.2.1",
-        "statuses@2.0.2"
-      ]
-    },
-    {
-      "ref": "serve-static@2.2.1",
-      "dependsOn": [
-        "encodeurl@2.0.0",
-        "escape-html@1.0.3",
-        "parseurl@1.3.3",
-        "send@1.2.1"
-      ]
-    },
-    {
-      "ref": "type-is@2.1.0",
-      "dependsOn": [
-        "content-type@2.0.0",
-        "media-typer@1.1.0",
-        "mime-types@3.0.2"
-      ]
-    },
-    {
-      "ref": "content-type@2.0.0",
-      "dependsOn": []
     },
     {
       "ref": "accepts@1.3.8",
       "dependsOn": [
         "mime-types@2.1.35",
         "negotiator@0.6.3"
-      ]
-    },
-    {
-      "ref": "ajv@8.20.0",
-      "dependsOn": [
-        "fast-deep-equal@3.1.3",
-        "fast-uri@3.1.9",
-        "json-schema-traverse@1.0.0",
-        "require-from-string@2.0.2"
-      ]
-    },
-    {
-      "ref": "ajv-formats@3.0.1",
-      "dependsOn": [
-        "ajv@8.20.0"
       ]
     },
     {
@@ -6146,21 +3629,6 @@
       "dependsOn": []
     },
     {
-      "ref": "cors@2.8.6",
-      "dependsOn": [
-        "object-assign@4.1.1",
-        "vary@1.1.2"
-      ]
-    },
-    {
-      "ref": "cross-spawn@7.1.2",
-      "dependsOn": [
-        "path-key@3.1.1",
-        "shebang-command@2.0.0",
-        "which@2.0.2"
-      ]
-    },
-    {
       "ref": "debug@2.6.9",
       "dependsOn": [
         "ms@2.0.0"
@@ -6213,16 +3681,6 @@
       "dependsOn": []
     },
     {
-      "ref": "eventsource@3.0.7",
-      "dependsOn": [
-        "eventsource-parser@3.0.8"
-      ]
-    },
-    {
-      "ref": "eventsource-parser@3.0.8",
-      "dependsOn": []
-    },
-    {
       "ref": "express@4.22.3",
       "dependsOn": [
         "accepts@1.3.8",
@@ -6259,21 +3717,6 @@
       ]
     },
     {
-      "ref": "express-rate-limit@8.5.2",
-      "dependsOn": [
-        "express@4.22.3",
-        "ip-address@10.7.6"
-      ]
-    },
-    {
-      "ref": "fast-deep-equal@3.1.3",
-      "dependsOn": []
-    },
-    {
-      "ref": "fast-uri@3.1.9",
-      "dependsOn": []
-    },
-    {
       "ref": "finalhandler@1.3.2",
       "dependsOn": [
         "debug@2.6.9",
@@ -6283,12 +3726,6 @@
         "parseurl@1.3.3",
         "statuses@2.0.2",
         "unpipe@1.0.0"
-      ]
-    },
-    {
-      "ref": "debug@4.4.3",
-      "dependsOn": [
-        "ms@2.1.3"
       ]
     },
     {
@@ -6306,12 +3743,6 @@
     {
       "ref": "function-bind@1.1.2",
       "dependsOn": []
-    },
-    {
-      "ref": "debug@4.4.3",
-      "dependsOn": [
-        "ms@2.1.3"
-      ]
     },
     {
       "ref": "ms@2.1.3",
@@ -6354,7 +3785,7 @@
       ]
     },
     {
-      "ref": "hono@4.13.19",
+      "ref": "hono@4.13.23",
       "dependsOn": []
     },
     {
@@ -6378,31 +3809,7 @@
       "dependsOn": []
     },
     {
-      "ref": "ip-address@10.7.6",
-      "dependsOn": []
-    },
-    {
       "ref": "ipaddr.js@1.9.1",
-      "dependsOn": []
-    },
-    {
-      "ref": "is-promise@4.0.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "isexe@2.0.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "jose@6.2.3",
-      "dependsOn": []
-    },
-    {
-      "ref": "json-schema-traverse@1.0.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "json-schema-typed@8.0.2",
       "dependsOn": []
     },
     {
@@ -6444,10 +3851,6 @@
       "dependsOn": []
     },
     {
-      "ref": "object-assign@4.1.1",
-      "dependsOn": []
-    },
-    {
       "ref": "object-inspect@1.14.0",
       "dependsOn": []
     },
@@ -6458,25 +3861,11 @@
       ]
     },
     {
-      "ref": "once@1.4.0",
-      "dependsOn": [
-        "wrappy@1.0.2"
-      ]
-    },
-    {
       "ref": "parseurl@1.3.3",
       "dependsOn": []
     },
     {
-      "ref": "path-key@3.1.1",
-      "dependsOn": []
-    },
-    {
       "ref": "path-to-regexp@0.1.13",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkce-challenge@5.0.1",
       "dependsOn": []
     },
     {
@@ -6495,49 +3884,6 @@
     },
     {
       "ref": "range-parser@1.2.1",
-      "dependsOn": []
-    },
-    {
-      "ref": "raw-body@3.0.2",
-      "dependsOn": [
-        "bytes@3.1.2",
-        "http-errors@2.0.1",
-        "iconv-lite@0.7.2",
-        "unpipe@1.0.0"
-      ]
-    },
-    {
-      "ref": "iconv-lite@0.7.2",
-      "dependsOn": [
-        "safer-buffer@2.1.2"
-      ]
-    },
-    {
-      "ref": "require-from-string@2.0.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "router@2.2.0",
-      "dependsOn": [
-        "debug@4.4.3",
-        "depd@2.0.0",
-        "is-promise@4.0.0",
-        "parseurl@1.3.3",
-        "path-to-regexp@8.4.2"
-      ]
-    },
-    {
-      "ref": "debug@4.4.3",
-      "dependsOn": [
-        "ms@2.1.3"
-      ]
-    },
-    {
-      "ref": "ms@2.1.3",
-      "dependsOn": []
-    },
-    {
-      "ref": "path-to-regexp@8.4.2",
       "dependsOn": []
     },
     {
@@ -6581,16 +3927,6 @@
     },
     {
       "ref": "setprototypeof@1.2.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "shebang-command@2.0.0",
-      "dependsOn": [
-        "shebang-regex@3.0.0"
-      ]
-    },
-    {
-      "ref": "shebang-regex@3.0.0",
       "dependsOn": []
     },
     {
@@ -6657,24 +3993,8 @@
       "dependsOn": []
     },
     {
-      "ref": "which@2.0.2",
-      "dependsOn": [
-        "isexe@2.0.0"
-      ]
-    },
-    {
-      "ref": "wrappy@1.0.2",
-      "dependsOn": []
-    },
-    {
       "ref": "zod@4.6.7",
       "dependsOn": []
-    },
-    {
-      "ref": "zod-to-json-schema@3.25.2",
-      "dependsOn": [
-        "zod@4.6.7"
-      ]
     }
   ]
 }
