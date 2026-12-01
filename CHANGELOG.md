@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.3 - 2026-12-01
+
+Dependency security release. Tool behaviour is unchanged; two visible details differ (see Changed).
+
+### Security
+
+- `zod` upgraded from 3.25 to 4.6.7, which fixes GHSA-mrhx-c7xc-m3w5 (memory exhaustion when validating oversized constrained collections). This was the one advisory left open in 1.1.2. `npm audit --omit=dev` now reports no vulnerabilities.
+- Development-only advisories remain through `@anthropic-ai/mcpb` (which bundles its own zod 3, plus `tmp` and `@inquirer/*`). They are not installed with the published package.
+
+### Changed
+
+- Validation error text now uses zod 4's wording, for example "Too big: expected number to be <=100" where 1.1.2 said "Number must be less than or equal to 100", and "Invalid input: expected string, received undefined" where it said "Required". The math-only and variable-name messages written in this project are unchanged.
+- The tool input schemas in `tools/list` no longer carry `"additionalProperties": false`. Unknown arguments are ignored at run time, as before.
+
+### Fixed
+
+- `sbom.cdx.json` in 1.1.2 left out three production packages (`zod`, `zod-to-json-schema`, `safer-buffer`): `npm sbom --omit dev` drops packages that a development dependency also uses. The file is now the full `npm sbom` output filtered to the packages `npm ls --omit=dev --all` lists (124 install paths).
+
 ## 1.1.2 - 2026-12-01
 
 Dependency security release. No change to how the server behaves.

@@ -6,7 +6,7 @@ import { checkMathExpression } from "../services/expression-guard.js";
 // accepts arbitrary SageMath code.
 const refuseNonMath = (value: string, ctx: z.RefinementCtx) => {
   const problem = checkMathExpression(value);
-  if (problem) ctx.addIssue({ code: z.ZodIssueCode.custom, message: problem });
+  if (problem) ctx.addIssue({ code: "custom", message: problem });
 };
 
 const mathExpression = (description: string) =>
