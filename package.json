@@ -1,6 +1,6 @@
 {
   "name": "@justice8096/sagemath-mcp-server",
-  "version": "1.1.3",
+  "version": "1.2.0",
   "mcpName": "io.github.justice8096/sagemath-mcp-server",
   "description": "MCP server providing symbolic mathematics via SageMath computer algebra system",
   "type": "module",
@@ -22,19 +22,21 @@
     "build:locale:fr": "tsx build.ts --locale fr",
     "clean": "rm -rf dist",
     "validate": "tsx build.ts --validate-only",
-    "test": "tsx --test tests/server.test.ts tests/security.test.ts tests/expression-guard.test.ts tests/hardening.test.ts",
+    "test": "tsx --test tests/server.test.ts tests/security.test.ts tests/expression-guard.test.ts tests/hardening.test.ts tests/protocol-eras.test.ts",
     "prepublishOnly": "npm run build"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.0.0"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.4.0",
     "express": "^4.22.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@anthropic-ai/mcpb": "^2.1.2",
+    "@modelcontextprotocol/client": "^2.4.0",
     "@types/express": "^5.0.0",
     "@types/node": "^22.10.0",
     "tsx": "^4.19.2",
