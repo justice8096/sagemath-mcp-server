@@ -67,5 +67,10 @@
     "llm"
   ],
   "license": "CC0-1.0",
-  "author": "Justice E. Chase"
+  "author": "Justice E. Chase",
+  "overrides": {
+    "external-editor": {
+      "tmp": "^0.2.7"
+    }
+  }
 }
