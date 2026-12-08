@@ -47,6 +47,9 @@ describe("directory plugin (plugin/): skills only", () => {
     assert.match(plugin.version, /^\d+\.\d+\.\d+$/);
     assert.ok(a[0] > b[0] || (a[0] === b[0] && (a[1] > b[1] || (a[1] === b[1] && a[2] >= b[2]))), "plugin/ version is below the package version");
     assert.equal(plugin.name, "sage-math-tools");
+    // The directory reads a display name that is only a project's name as
+    // the project maintainer's own. It must say who makes the plugin.
+    assert.equal(plugin.displayName, `Sage Math Tools by ${plugin.author.name}`);
     assert.match(plugin.name, /^[a-z0-9][a-z0-9-]{0,62}[a-z0-9]$/);
     assert.equal(plugin.license, "CC0-1.0");
     assert.ok(wordCount("plugin/README.md") >= 40);
