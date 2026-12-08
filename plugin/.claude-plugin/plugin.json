@@ -1,7 +1,7 @@
 {
   "name": "sage-math-tools",
-  "displayName": "Sage Math Tools",
-  "version": "1.2.2",
+  "displayName": "Sage Math Tools by Justice E. Chase",
+  "version": "1.2.3",
   "description": "Skill for exact symbolic math with SageMath: tells Claude when and how to use the SageMath tools for solving, calculus, factoring, matrices, number theory, plots and LaTeX. The tools themselves are part of the companion plugin sage-math-tools-local.",
   "icon": "./.claude-plugin/icon.png",
   "author": {

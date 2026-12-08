@@ -1,6 +1,8 @@
-# Sage Math Tools
+# Sage Math Tools by Justice E. Chase
 
 A skill for exact symbolic math with [SageMath](https://www.sagemath.org/).
+
+This is an independent project. It is not made by the SageMath project and is not affiliated with it.
 
 Claude is good at setting up a problem and weaker at long mechanical calculation. This skill tells Claude to hand the mechanical step to SageMath tools when they are present, so the answer to an integral, a factorization or an eigenvalue problem is computed, not estimated.
 
