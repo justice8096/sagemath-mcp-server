@@ -12,6 +12,10 @@ So the pinned setup command is not a reviewer hold, as these notes expected. It 
 
 `plugin/` now has its own version, at or above the package version. It no longer has to wait for an npm publish.
 
+1.2.1 was refused again on 2026-12-08 with the same finding. Two things were still there: the `description` in `plugin.json` said the tools come from "a local server you add once", and the README told the user to install the companion plugin, where it is, and what it needs. 1.2.2 removes all of that. The README and the skill name `sage-math-tools-local` as the plugin the tools belong to, and nothing more.
+
+If 1.2.2 is refused too, the remaining routes are the one-time appeal in the portal, or declaring a server the user hosts: a remote entry whose address the user types in.
+
 Parts of the sections below describe the 1.2.0 layout and are kept for history.
 
 ## What changed since the May 2026 notes

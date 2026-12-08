@@ -75,8 +75,9 @@ describe("directory plugin (plugin/): skills only", () => {
     const skillText = read("plugin/skills/symbolic-math/SKILL.md");
     assert.ok(readme.includes("sage-math-tools-local"));
     assert.ok(skillText.includes("sage-math-tools-local"));
+    assert.ok(!/server|you add/i.test(plugin.description), "plugin.json description must not mention a server to add");
     for (const [name, text] of [["README.md", readme], ["SKILL.md", skillText]] as const) {
-      for (const banned of [/\bnpx\b/, /claude mcp add/, /mcpServers/, /\/plugin install/, /sagemath-mcp-server@/, /claude_desktop_config/]) {
+      for (const banned of [/\bnpx\b/, /claude mcp add/, /mcpServers/, /\/plugin install/, /sagemath-mcp-server@/, /claude_desktop_config/, /\bMCP\b/, /Docker/, /Node\.js/, /\b(add|install|set up) (the|a|this|that|its) (server|plugin|companion)/i]) {
         assert.ok(!banned.test(text), `plugin/${name} must not contain ${banned}`);
       }
     }
