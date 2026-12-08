@@ -9,7 +9,7 @@ Use the `sagemath` tools for any calculation where a wrong digit or a dropped te
 
 ## If the tools are not available
 
-The tools are named `sage_solve_equation`, `sage_differentiate` and so on. They come from the plugin `sage-math-tools-local`, by the same author as this skill. If none of them is available in this session, that plugin is not installed, or it could not start SageMath. Tell the user, once, that exact results need the `sage-math-tools-local` plugin and that its README has the requirements. Until the tools are available, do the calculation by hand if asked, and say plainly that the result was not checked by SageMath.
+The tools are named `sage_solve_equation`, `sage_differentiate` and so on. They are part of the plugin `sage-math-tools-local`, by the same author as this skill. If none of them is available in this session, do the calculation by hand if asked. Say plainly, once, that the result was not checked by SageMath because the `sage-math-tools-local` tools are not present.
 
 ## Pick the narrowest tool
 
