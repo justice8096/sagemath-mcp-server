@@ -9,13 +9,7 @@ Use the `sagemath` tools for any calculation where a wrong digit or a dropped te
 
 ## If the tools are not available
 
-The tools are named `sage_solve_equation`, `sage_differentiate` and so on, and come from an MCP server called `sagemath`. If none of them is available in this session, the server has not been added yet. Tell the user, once, that exact results need the SageMath server and that the plugin's README has the setup. In Claude Code the setup is this one command, run in a terminal:
-
-```
-claude mcp add --scope user sagemath -- npx -y @justice8096/sagemath-mcp-server@1.2.0
-```
-
-It needs Node.js 20 or later, and either SageMath or a running Docker on the same machine. Until the tools are available, do the calculation by hand if asked, and say plainly that the result was not checked by SageMath.
+The tools are named `sage_solve_equation`, `sage_differentiate` and so on. They come from the plugin `sage-math-tools-local`, by the same author as this skill. If none of them is available in this session, that plugin is not installed, or it could not start SageMath. Tell the user, once, that exact results need the `sage-math-tools-local` plugin and that its README has the requirements. Until the tools are available, do the calculation by hand if asked, and say plainly that the result was not checked by SageMath.
 
 ## Pick the narrowest tool
 

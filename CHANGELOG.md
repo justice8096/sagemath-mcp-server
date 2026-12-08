@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- **Directory plugin (`plugin/`, now 1.2.1).** The Claude directory refused 1.2.0 because the skill and the README told the user to add a server the plugin does not declare. Both now name the companion plugin, `sage-math-tools-local`, and carry no server address and no setup command. `plugin/` has its own version from here on, since it no longer pins the server. `tests/plugin.test.ts` guards this.
+
 ### Added
 
 - **Two Claude plugins.** The Claude directory accepts a server that runs on the user's computer only from Verified organizations, so the listing and the server are split:
