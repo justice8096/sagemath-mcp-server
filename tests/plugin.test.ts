@@ -40,8 +40,12 @@ function wordCount(file: string): number {
 describe("directory plugin (plugin/): skills only", () => {
   const plugin = json("plugin/.claude-plugin/plugin.json");
 
-  it("carries the package version, a valid name and a license", () => {
-    assert.equal(plugin.version, pkg.version);
+  it("carries its own version (not below the package), a valid name and a license", () => {
+    // This folder no longer pins the server, so its version moves on its own.
+    const parts = (v: string) => v.split(".").map(Number);
+    const [a, b] = [parts(plugin.version), parts(pkg.version)];
+    assert.match(plugin.version, /^\d+\.\d+\.\d+$/);
+    assert.ok(a[0] > b[0] || (a[0] === b[0] && (a[1] > b[1] || (a[1] === b[1] && a[2] >= b[2]))), "plugin/ version is below the package version");
     assert.equal(plugin.name, "sage-math-tools");
     assert.match(plugin.name, /^[a-z0-9][a-z0-9-]{0,62}[a-z0-9]$/);
     assert.equal(plugin.license, "CC0-1.0");
@@ -63,11 +67,19 @@ describe("directory plugin (plugin/): skills only", () => {
     }
   });
 
-  it("tells the user how to add the server, pinned to this version", () => {
+  it("names the companion plugin and gives no server address or setup command", () => {
+    // The directory refuses text that tells Claude or the user to add a
+    // server the plugin does not declare. Naming the plugin that has the
+    // server is allowed; its address and its setup command are not.
     const readme = read("plugin/README.md");
-    assert.ok(readme.includes(`claude mcp add --scope user sagemath -- npx -y ${pin}`));
-    assert.ok(readme.includes(`"args": ["-y", "${pin}"]`));
-    for (const m of readme.matchAll(/sagemath-mcp-server@([0-9][^\s"`]*)/g)) assert.equal(m[1], pkg.version);
+    const skillText = read("plugin/skills/symbolic-math/SKILL.md");
+    assert.ok(readme.includes("sage-math-tools-local"));
+    assert.ok(skillText.includes("sage-math-tools-local"));
+    for (const [name, text] of [["README.md", readme], ["SKILL.md", skillText]] as const) {
+      for (const banned of [/\bnpx\b/, /claude mcp add/, /mcpServers/, /\/plugin install/, /sagemath-mcp-server@/, /claude_desktop_config/]) {
+        assert.ok(!banned.test(text), `plugin/${name} must not contain ${banned}`);
+      }
+    }
   });
 });
 
@@ -131,9 +143,9 @@ describe("the symbolic-math skill", () => {
     assert.equal(read("plugin-local/skills/symbolic-math/SKILL.md"), skill);
   });
 
-  it("has front matter and pins the setup command to this version", () => {
-    assert.match(skill, /^---\nname: symbolic-math\ndescription: .+\n---\n/);
-    assert.ok(skill.includes(`npx -y ${pin}`));
+  it("has front matter and carries no setup command", () => {
+    assert.match(skill, /^---\r?\nname: symbolic-math\r?\ndescription: .+\r?\n---\r?\n/);
+    assert.ok(!/\bnpx\b/.test(skill));
   });
 
   it("names only tools the server registers", () => {

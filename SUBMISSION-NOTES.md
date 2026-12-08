@@ -2,6 +2,18 @@
 
 Status as of 2026-12-01: the portal's Validate step refused the first build because it bundled the local server. The directory plugin is now skills only and validates locally. Not yet submitted.
 
+## Refusal of 2026-12-08 and the fix
+
+The directory refused `plugin/` 1.2.0. The finding:
+
+> Text in your plugin tells Claude or the user to add an MCP server that the plugin does not declare, so its tools could not be reviewed. [...] If another plugin of yours has the server, name that plugin and leave out its address and install command.
+
+So the pinned setup command is not a reviewer hold, as these notes expected. It is a refusal. `plugin/` 1.2.1 names the companion plugin `sage-math-tools-local` and carries no server address, no setup command and no configuration snippet, in the README and in the skill. The same skill file ships in `plugin-local/`.
+
+`plugin/` now has its own version, at or above the package version. It no longer has to wait for an npm publish.
+
+Parts of the sections below describe the 1.2.0 layout and are kept for history.
+
 ## What changed since the May 2026 notes
 
 The directory no longer accepts desktop extensions (MCPB) and those listings are deprecated. The earlier notes pointed at the desktop-extension form; that route is closed.
